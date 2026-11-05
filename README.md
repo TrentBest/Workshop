@@ -7,6 +7,8 @@
 
 # ✳️ 00 The Singularity Workshop
 
+[![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/Workshop/actions/workflows/sith-policy.yml)
+
 **The zeroth MicroBundle.**
 
 This repository is the first concrete MicroBundle in the Workshop artifact chain.
@@ -14,7 +16,6 @@ This repository is the first concrete MicroBundle in the Workshop artifact chain
 It is intentionally small.
 
 The important thing is not the amount of code. The important thing is that **The Singularity Workshop itself is now a MicroBundle** whose concrete sibling dependencies can be added later by stable MicroBundle ID rather than package-to-package references.
-
 
 This README follows the Workshop's shared [Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/master/DOCUMENTATION_STANDARD.md), while keeping this repository's own purpose and implementation authoritative.
 
