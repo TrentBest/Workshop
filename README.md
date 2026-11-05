@@ -1,5 +1,6 @@
 # The Singularity Workshop
 
+[![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/Workshop/actions/workflows/sith-policy.yml)
 **The zeroth MicroBundle.**
 
 This repository is the first concrete MicroBundle in the Workshop artifact chain.
