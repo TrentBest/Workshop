@@ -22,7 +22,7 @@
   ],
   "branch_count": 13,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-11-23T14:37:46Z",
-  "workflow_run": "https://github.com/TrentBest/Workshop/actions/runs/45196230001",
-  "triggering_commit": "a9498b10e0d455b3823d44aed01f09e02845215f"
+  "evaluated_at": "2026-11-24T14:52:00Z",
+  "workflow_run": "https://github.com/TrentBest/Workshop/actions/runs/45418849336",
+  "triggering_commit": "30e283ce4acc62490299adf0e68d4090b196ac86"
 }
