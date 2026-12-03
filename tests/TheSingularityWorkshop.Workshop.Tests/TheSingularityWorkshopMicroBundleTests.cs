@@ -23,4 +23,20 @@ public sealed class TheSingularityWorkshopMicroBundleTests
 
         Assert.Equal(TheSingularityWorkshopMicroBundle.BundleId, bundle.Id);
     }
+
+    [Fact]
+    public void Load_RejectsNullContext()
+    {
+        var bundle = new TheSingularityWorkshopMicroBundle();
+
+        Assert.Throws<ArgumentNullException>(() => bundle.Load(null!));
+    }
+
+    [Fact]
+    public void Arbitrate_RejectsNullContext()
+    {
+        var bundle = new TheSingularityWorkshopMicroBundle();
+
+        Assert.Throws<ArgumentNullException>(() => bundle.Arbitrate(null!, roundIndex: 0));
+    }
 }
