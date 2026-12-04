@@ -1,4 +1,5 @@
-using TheSingularityWorkshop.FSM_COS;
+using TheSingularityWorkshop.MicroBundleDomain;
+using TheSingularityWorkshop.Workshop;
 using Xunit;
 
 namespace TheSingularityWorkshop.Workshop.Tests;
@@ -10,14 +11,14 @@ public sealed class TheSingularityWorkshopMicroBundleTests
     {
         var bundle = new TheSingularityWorkshopMicroBundle();
 
-        Assert.Equal(2110UL, bundle.Id);
+        Assert.Equal(2110UL, bundle.Descriptor.Id);
         Assert.Equal("1.0.0", bundle.Descriptor.Version);
         Assert.Empty(bundle.Dependencies);
         Assert.Contains(bundle.Descriptor.Providers, p => p.Id == TheSingularityWorkshopMicroBundle.ProviderId);
     }
 
     [Fact]
-    public void ZerothBundle_ImplementsTheCosCompositionContract()
+    public void ZerothBundle_ImplementsTheDomainCompositionContract()
     {
         IMicroBundle bundle = new TheSingularityWorkshopMicroBundle();
 
