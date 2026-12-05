@@ -61,6 +61,13 @@ jobs:
           ref: development
           path: TheSingularityWorkshop.MicroBundleRepository
 
+      - name: Check out FSM_REST development source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.FSM_REST
+          ref: development
+          path: TheSingularityWorkshop.FSM_REST
+
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v5
         with:
