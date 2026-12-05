@@ -54,6 +54,13 @@ jobs:
           ref: development
           path: TheSingularityWorkshop.MicroBundleDomain
 
+      - name: Check out MicroBundleRepository development source
+        uses: actions/checkout@v7
+        with:
+          repository: TrentBest/TheSingularityWorkshop.MicroBundleRepository
+          ref: development
+          path: TheSingularityWorkshop.MicroBundleRepository
+
       - name: Set up .NET 10
         uses: actions/setup-dotnet@v5
         with:
