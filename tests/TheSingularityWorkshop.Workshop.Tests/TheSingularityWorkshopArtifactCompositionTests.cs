@@ -53,7 +53,7 @@ public sealed class TheSingularityWorkshopArtifactCompositionTests
             Assert.Single(runtime.Bundles);
             Assert.True(runtime.TryGetBundle<TheSingularityWorkshopMicroBundle>(out var composed));
             Assert.NotNull(composed);
-            Assert.Equal(runtimeBundleId, composed.Id);
+            Assert.Equal(runtimeBundleId, composed.Descriptor.Id);
         }
         finally
         {
