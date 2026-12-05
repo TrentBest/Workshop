@@ -1,13 +1,12 @@
 # The Singularity Workshop
 
 [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/Workshop/actions/workflows/sith-policy.yml)
+[![Build and test](https://github.com/TrentBest/Workshop/actions/workflows/build.yml/badge.svg?branch=development)](https://github.com/TrentBest/Workshop/actions/workflows/build.yml)
 **The zeroth MicroBundle.**
 
 This repository is the first concrete MicroBundle in the Workshop artifact chain.
 
-It is intentionally small.
-
-The important thing is not the amount of code. The important thing is that **The Singularity Workshop itself is now a MicroBundle** whose concrete sibling dependencies can be added later by stable MicroBundle ID rather than package-to-package references.
+It is intentionally small. The important thing is that **The Singularity Workshop itself is now a MicroBundle** whose concrete sibling dependencies can be added later by stable MicroBundle ID rather than package-to-package references.
 
 ## Boundary
 
@@ -23,15 +22,9 @@ The Singularity Workshop
  MicroBundleRepository
 ```
 
-The Workshop bundle does not reference another concrete MicroBundle package.
-
-That is deliberate.
-
-A future dependency is represented as a `BundleRequest` containing an ID. FSM_COS is the composition boundary that connects that request to whatever independently published artifact currently satisfies it.
+The Workshop bundle does not reference another concrete MicroBundle package. That is deliberate. A future dependency is represented by a stable ID and resolved at the composition boundary.
 
 ## Zeroth identity
-
-The stable bundle identity is:
 
 ```text
 BundleId = 2110
@@ -41,43 +34,27 @@ Provider = the-singularity-workshop
 
 The word **zeroth** is an architectural role, not a zero-valued ID. MicroBundle IDs are required to be non-zero.
 
-## Current behavior
+## Verified behavior
 
-The first artifact has no sibling dependencies yet.
+The development-source CI workflow checks out the current `development` branches of FSM_COS, FSM_API, FSM_UserIO, MicroBundleDomain, MicroBundleRepository, and FSM_REST, then builds and tests Workshop against those sources.
 
-It:
+The integration tests currently prove:
 
-- exposes its stable identity;
-- exposes a Workshop provider;
-- implements the FSM_COS MicroBundle contract;
-- loads without platform-specific behavior;
-- participates in arbitration without mutating composition.
+- the Workshop bundle implements the current MicroBundleDomain contract;
+- the bundle can be composed by FSM_COS into a RuntimeAssembly;
+- its compiled assembly bytes can be hashed and persisted as a repository artifact;
+- the artifact can be retrieved and byte-for-byte verified through the local filesystem repository;
+- the assembly materializer can instantiate the artifact as a MicroBundle;
+- the materialized bundle can be composed by FSM_COS using its stable runtime ID, independently of the repository-local storage ID.
 
-That gives us a clean first artifact to publish into the MicroBundle Repository and resolve through FSM_COS.
+The repository storage handle used by the test is deliberately different from the Workshop runtime ID. This protects the identity boundary: storage identity is not runtime identity.
+
+## What is not yet proven
+
+The passing test uses the local filesystem repository and a test-local catalog to bridge the materialized bundle into FSM_COS. It does **not** yet exercise the production `RestMicroBundleCatalog`, remote REST transport, Azure storage, publisher authorization, or a complete Experience publication/activation flow.
+
+The next integration proof should exercise the production REST catalog and transport boundary, then separately validate the Experience publication path. A SHA-256 match proves byte integrity, not publisher identity or code safety; assembly materialization executes trusted bundle code in-process.
 
 ## Next composition step
 
-Once this artifact is represented in the repository, the next proof is:
-
-```text
-repository
-   |
-   v
-Workshop artifact
-   |
-   v
-materializer
-   |
-   v
-IMicroBundleCatalog
-   |
-   v
-FSM_COS
-   |
-   v
-RuntimeAssembly
-```
-
-Then we add a second independently published MicroBundle and make **this** bundle request it by ID.
-
-No sibling project reference is introduced.
+Once the production repository delivery path is proven, add a second independently published MicroBundle and make **this** bundle request it by stable ID. No sibling project reference should be introduced for that concrete dependency.
