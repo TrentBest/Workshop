@@ -1,9 +1,12 @@
 using System.Security.Cryptography;
+using System.Text.Json;
 using TheSingularityWorkshop.FSM_COS;
+using TheSingularityWorkshop.FSM_REST;
 using TheSingularityWorkshop.MicroBundleDomain;
 using TheSingularityWorkshop.MicroBundleRepository.Core;
 using TheSingularityWorkshop.MicroBundleRepository.FSM_COS;
 using TheSingularityWorkshop.MicroBundleRepository.Local;
+using TheSingularityWorkshop.MicroBundleRepository.Rest;
 using TheSingularityWorkshop.Workshop;
 using Xunit;
 
@@ -12,7 +15,7 @@ namespace TheSingularityWorkshop.Workshop.Tests;
 public sealed class TheSingularityWorkshopArtifactCompositionTests
 {
     [Fact]
-    public async Task ZerothBundle_RoundTripsThroughRepositoryMaterializesAndComposes()
+    public async Task ZerothBundle_RoundTripsThroughRepositoryRestCatalogAndComposes()
     {
         const ulong repositoryStorageId = 700UL;
         const ulong runtimeBundleId = 2110UL;
@@ -28,21 +31,40 @@ public sealed class TheSingularityWorkshopArtifactCompositionTests
 
         try
         {
-            var repository = new FileSystemMicroBundleRepository(repositoryRoot);
-            await repository.PutAsync(artifact);
+            var localRepository = new FileSystemMicroBundleRepository(repositoryRoot);
+            await localRepository.PutAsync(artifact);
 
-            var retrieved = await repository.GetAsync(address);
+            var retrieved = await localRepository.GetAsync(address);
             Assert.NotNull(retrieved);
             Assert.Equal(address, retrieved.Address);
             Assert.Equal(bytes, retrieved.Content.ToArray());
 
-            var materializer = new AssemblyMicroBundleArtifactMaterializer();
-            var bundle = materializer.Materialize(retrieved, runtimeBundleId);
-            Assert.Equal(runtimeBundleId, bundle.Id);
-            Assert.Equal(runtimeBundleId, bundle.Descriptor.Id);
-            Assert.NotEqual(repositoryStorageId, bundle.Id);
+            var transport = new ArtifactReadTransport(retrieved);
+            var restRepository = new RestMicroBundleRepository(
+                new Uri("https://repository.test/"),
+                transport);
+            var catalog = new RestMicroBundleCatalog(
+                restRepository,
+                new Dictionary<ulong, MicroBundleArtifactAddress>
+                {
+                    [runtimeBundleId] = address
+                },
+                new AssemblyMicroBundleArtifactMaterializer());
 
-            var catalog = new MaterializedRepositoryCatalog(bundle);
+            await catalog.PreloadClosureAsync([runtimeBundleId]);
+
+            Assert.Equal(1, transport.RequestCount);
+            Assert.Equal("GET", transport.LastRequest?.Method);
+            Assert.Equal(
+                $"https://repository.test/api/microbundles/{repositoryStorageId}/1.0.0/{contentHash}",
+                transport.LastRequest?.Uri.AbsoluteUri);
+
+            Assert.True(catalog.TryResolve(runtimeBundleId, "1.0.0", out var materialized));
+            Assert.NotNull(materialized);
+            Assert.Equal(runtimeBundleId, materialized.Id);
+            Assert.Equal(runtimeBundleId, materialized.Descriptor.Id);
+            Assert.NotEqual(repositoryStorageId, materialized.Id);
+
             var manifest = new RuntimeManifest(
                 RuntimeId: 2110002UL,
                 Bundles: [new MicroBundleManifestEntry(runtimeBundleId, "1.0.0")]);
@@ -62,27 +84,45 @@ public sealed class TheSingularityWorkshopArtifactCompositionTests
         }
     }
 
-    private sealed class MaterializedRepositoryCatalog : IMicroBundleCatalog
+    private sealed class ArtifactReadTransport(MicroBundleArtifact artifact) : IRestTransport
     {
-        private readonly IReadOnlyDictionary<ulong, IMicroBundle> _bundles;
+        private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
 
-        public MaterializedRepositoryCatalog(params IMicroBundle[] bundles) =>
-            _bundles = bundles.ToDictionary(bundle => bundle.Id);
+        public int RequestCount { get; private set; }
 
-        public bool TryResolve(ulong bundleId, string version, out IMicroBundle? bundle)
+        public RestRequest? LastRequest { get; private set; }
+
+        public Task<RestResponse> SendAsync(
+            RestRequest request,
+            CancellationToken cancellationToken = default)
         {
-            if (_bundles.TryGetValue(bundleId, out var candidate) &&
-                string.Equals(candidate.Descriptor.Version, version, StringComparison.Ordinal))
+            cancellationToken.ThrowIfCancellationRequested();
+            RequestCount++;
+            LastRequest = request;
+
+            if (!string.Equals(request.Method, "GET", StringComparison.Ordinal) ||
+                !request.Uri.AbsolutePath.EndsWith(
+                    $"/{artifact.Address.BundleId}/{artifact.Address.Version}/{artifact.Address.ContentHash}",
+                    StringComparison.Ordinal))
             {
-                bundle = candidate;
-                return true;
+                return Task.FromResult(new RestResponse(
+                    404,
+                    "Not Found",
+                    new Dictionary<string, string>(),
+                    string.Empty));
             }
 
-            bundle = null;
-            return false;
-        }
+            var dto = new MicroBundleArtifactDto(
+                artifact.Address.BundleId,
+                artifact.Address.Version,
+                artifact.Address.ContentHash,
+                Convert.ToBase64String(artifact.Content.ToArray()));
 
-        public bool TryResolve(ulong bundleId, out IMicroBundle? bundle) =>
-            _bundles.TryGetValue(bundleId, out bundle);
+            return Task.FromResult(new RestResponse(
+                200,
+                "OK",
+                new Dictionary<string, string> { ["Content-Type"] = "application/json" },
+                JsonSerializer.Serialize(dto, JsonOptions)));
+        }
     }
 }
