@@ -1,6 +1,6 @@
 # Workshop branch reconciliation
 
-**Audit date:** 2026-12-06  
+**Audit date:** 2026-12-06 (refreshed after the current development changes)  
 **Repository:** `TrentBest/Workshop`  
 **Canonical branches:** `development` and `master`  
 **Policy:** exactly two persistent branches; owner performs deletion.
@@ -11,19 +11,19 @@ The remote branch inventory contained 13 branches:
 
 | Branch | Head SHA | Relationship to development | PR / disposition |
 |---|---|---|---|
-| `development` | `76de0757b94737820b9ff09d4c8f9e300d1dc349` at inventory time | Canonical active branch; subsequent commits continue here | Keep |
+| `development` | `21ed87bcbb575546098d0bd86b47e21d8e6b279d` at refreshed inventory | Canonical active branch; subsequent commits continue here | Keep |
 | `master` | `dc7455a8683f97b8653ddf880e5ccafa144a3dfa` | Canonical published baseline | Keep |
-| `genesis/universe-foundation` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Exact common root; 0 commits ahead / 29 behind development | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-final` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 29 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v2` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 29 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v3` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 29 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v4` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 29 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v5` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 29 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v6` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 29 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v7` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 29 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v8` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 29 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v9` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 29 behind | No open PR; ready for owner deletion |
-| `chore/align-current-packages` | `70ac72dc1843a9c34913ace858f03017b32ea1ef` | Diverged: 1 commit ahead / 23 behind; its only unique commit changes package versions | Open [PR #1](https://github.com/TrentBest/Workshop/pull/1); close PR before deleting branch |
+| `genesis/universe-foundation` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Exact common root; 0 commits ahead / 42 behind development | No open PR; ready for owner deletion |
+| `genesis/universe-foundation-final` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
+| `genesis/universe-foundation-v2` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
+| `genesis/universe-foundation-v3` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
+| `genesis/universe-foundation-v4` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
+| `genesis/universe-foundation-v5` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
+| `genesis/universe-foundation-v6` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
+| `genesis/universe-foundation-v7` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
+| `genesis/universe-foundation-v8` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
+| `genesis/universe-foundation-v9` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
+| `chore/align-current-packages` | `70ac72dc1843a9c34913ace858f03017b32ea1ef` | Diverged: 1 commit ahead / 36 behind; its only unique commit changes package versions | Open [PR #1](https://github.com/TrentBest/Workshop/pull/1); close PR before deleting branch |
 
 The ten `genesis/*` branches all point to the same root commit. That commit is an ancestor of current `development`; the compare reports zero commits unique to the genesis side. The complete open-PR inventory contained only PR #1, whose head is `chore/align-current-packages`.
 
