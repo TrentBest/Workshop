@@ -8,6 +8,14 @@ This repository is the first concrete MicroBundle in the Workshop artifact chain
 
 It is intentionally small. The important thing is that **The Singularity Workshop itself is now a MicroBundle** whose concrete sibling dependencies can be added later by stable MicroBundle ID rather than package-to-package references.
 
+## Enter the Forge
+
+The repository-owned [Forge experience](docs/site/index.html) presents the zeroth bundle as an identity → artifact → composition journey. It is a diegetic, responsive static front door—not a README reskin or a claim that the full Experience runtime is complete.
+
+The Pages workflow validates the site on development pushes and pull requests. Publication is separately gated: only a manual dispatch from `development` with `deploy=true` calls CiAi's reusable deployer at an immutable commit. No deployment has been initiated. This repository is currently private and GitHub reports Pages disabled; enabling a public destination remains an explicit owner decision.
+
+See [Pages experience contract](docs/PAGES_EXPERIENCE.md) for the presentation and publication boundary.
+
 ## Boundary
 
 ```text
@@ -33,6 +41,10 @@ Provider = the-singularity-workshop
 ```
 
 The word **zeroth** is an architectural role, not a zero-valued ID. MicroBundle IDs are required to be non-zero.
+
+## Current implementation scope
+
+The current production type is an identity-and-composition shell. It exposes the stable descriptor and an empty dependency list; `Load` validates its context, and `Arbitrate` returns `false`. It does not yet expose an editor UI, authoring services, Experience admission/publication, or a runnable world. Those capabilities belong at their owning domain boundaries and must be added only through verified contracts.
 
 ## Verified behavior
 
