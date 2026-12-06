@@ -40,7 +40,7 @@ The Pages workflow:
 - pins the reusable CiAi workflow to immutable commit `d5df3d2523b1fb9e27deaf04c984388adb31f36f`;
 - does not change repository visibility, Pages settings, default branch, or any release/package state.
 
-**Current hosting limitation:** the Workshop repository is private and currently reports GitHub Pages disabled. The deployment path is prepared but not activated. An owner decision is required to enable Pages on an eligible plan or select another authorized public hosting boundary. Do not make this repository public as an implementation shortcut.
+**Hosting state (2026-12-06):** the repository is public and GitHub reports Pages enabled. The candidate destination is `https://trentbest.github.io/Workshop/`, but no Forge artifact has been deployed and the live URL has not been verified. The last validation run passed on source `41d29b0260acc7326e0dacf4dd638e7008f0f643`; its artifact-upload and deploy jobs were correctly skipped because it was a push. First publication remains gated on StoryBuilder coordination and a deliberate manual dispatch with `deploy=true`.
 
 ## Accessibility and responsive behavior
 
