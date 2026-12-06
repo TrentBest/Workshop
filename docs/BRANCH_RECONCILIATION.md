@@ -11,7 +11,7 @@ The owner has removed all ten redundant `genesis/*` branches. The live remote in
 
 | Branch | Head SHA | Disposition |
 |---|---|---|
-| `development` | `41d29b0260acc7326e0dacf4dd638e7008f0f643` at last completed CI evidence | Keep — active source |
+| `development` | `d0473f0ebf5b1de971b85c0b51af2f6c362b7f85` at Build #29 | Keep — active source |
 | `master` | Current published baseline; latest observed head `88e725208211312270dd4b9907a4a57541be05a0` | Keep — immutable release baseline |
 | `chore/align-current-packages` | `70ac72dc1843a9c34913ace858f03017b32ea1ef` | Superseded; open PR #1 must be closed before owner deletes this branch |
 
@@ -26,7 +26,7 @@ The required two-branch policy is not yet satisfied because the superseded chore
 - conditional source-mode project references remain intact;
 - CI now separately validates development-source integration and the published-package consumer build.
 
-The current completed Build and test run [#28](https://github.com/TrentBest/Workshop/actions/runs/47692292670) passed both jobs:
+The current completed Build and test run [#29](https://github.com/TrentBest/Workshop/actions/runs/47701713057) passed both jobs:
 - .NET 10 source integration tests;
 - .NET 10 published-package consumer build.
 
@@ -34,6 +34,6 @@ The current completed Build and test run [#28](https://github.com/TrentBest/Work
 
 ## Policy verification
 
-The earlier Sith Policy failure on development occurred before the ten genesis branches were removed. A subsequent policy run was triggered by the owner's branch deletions and is being checked against the reduced inventory. Re-run [Sith Policy](https://github.com/TrentBest/Workshop/actions/workflows/sith-policy.yml) after PR #1 is closed and its branch is deleted.
+The earlier Sith Policy failure on development occurred before the ten genesis branches were removed. The exact-head policy run [#84](https://github.com/TrentBest/Workshop/actions/runs/47701713056) confirms the inventory is still non-compliant solely because `chore/align-current-packages` remains. Re-run [Sith Policy](https://github.com/TrentBest/Workshop/actions/workflows/sith-policy.yml) after PR #1 is closed and its branch is deleted.
 
 Neither canonical branch was changed by this reconciliation. No branch deletion, PR closure/merge, package release, or deployment was performed by this audit.
