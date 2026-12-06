@@ -11,7 +11,7 @@ The owner has removed all ten redundant `genesis/*` branches. The live remote in
 
 | Branch | Head SHA | Disposition |
 |---|---|---|
-| `development` | `60316302628248681bf862d9638d96ec23f8305c` at Build #29 | Keep — active source |
+| `development` | `2ca4ec8a4007f2b7a97e7aebd975ed03b44e689e` at Build #29 | Keep — active source |
 | `master` | Current published baseline; latest observed head `88e725208211312270dd4b9907a4a57541be05a0` | Keep — immutable release baseline |
 | `chore/align-current-packages` | `70ac72dc1843a9c34913ace858f03017b32ea1ef` | Superseded; open PR #1 must be closed before owner deletes this branch |
 
@@ -34,6 +34,6 @@ The current completed Build and test run [#29](https://github.com/TrentBest/Work
 
 ## Policy verification
 
-The earlier Sith Policy failure on development occurred before the ten genesis branches were removed. The exact-head policy run [#95](https://github.com/TrentBest/Workshop/actions/runs/47702801500) confirms the inventory is still non-compliant solely because `chore/align-current-packages` remains. Re-run [Sith Policy](https://github.com/TrentBest/Workshop/actions/workflows/sith-policy.yml) after PR #1 is closed and its branch is deleted.
+The earlier Sith Policy failure on development occurred before the ten genesis branches were removed. The exact-head policy run [#96](https://github.com/TrentBest/Workshop/actions/runs/47702951311) confirms the inventory is still non-compliant solely because `chore/align-current-packages` remains. Re-run [Sith Policy](https://github.com/TrentBest/Workshop/actions/workflows/sith-policy.yml) after PR #1 is closed and its branch is deleted.
 
 Neither canonical branch was changed by this reconciliation. No branch deletion, PR closure/merge, package release, or deployment was performed by this audit.
