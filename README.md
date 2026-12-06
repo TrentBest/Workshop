@@ -12,7 +12,7 @@ It is intentionally small. The important thing is that **The Singularity Worksho
 
 The repository-owned [Forge experience](docs/site/index.html) presents the zeroth bundle as an identity → artifact → composition journey. It is a diegetic, responsive static front door—not a README reskin or a claim that the full Experience runtime is complete.
 
-The Pages workflow validates the site on development pushes and pull requests. Publication is separately gated: only a manual dispatch from `development` with `deploy=true` calls CiAi's reusable deployer at an immutable commit. No deployment has been initiated. This repository is currently private and GitHub reports Pages disabled; enabling a public destination remains an explicit owner decision.
+The Pages workflow validates the site on development pushes and pull requests. Publication is separately gated: only a manual dispatch from `development` with `deploy=true` calls CiAi's reusable deployer at an immutable commit. No deployment has been initiated. The repository is now public and GitHub Pages is enabled; the candidate destination is `https://trentbest.github.io/Workshop/`. Publication remains gated on StoryBuilder coordination and an explicit manual dispatch with `deploy=true`.
 
 See [Pages experience contract](docs/PAGES_EXPERIENCE.md) for the presentation and publication boundary.
 
