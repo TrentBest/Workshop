@@ -50,8 +50,8 @@ jobs:
               'JAZZ HANDS',
               'development',
               'master',
-              '47557789314',
-              '47557789313',
+              '47692292670',
+              'sith-policy.yml',
           ]
           for marker in required:
               if marker not in html:
@@ -80,8 +80,8 @@ jobs:
           PY
       - name: Ensure source evidence links are present
         run: |
-          grep -q 'Workshop/actions/runs/47557789314' docs/site/index.html
-          grep -q 'Workshop/actions/runs/47557789313' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47692292670' docs/site/index.html
+          grep -q 'Workshop/actions/workflows/sith-policy.yml' docs/site/index.html
 
   upload:
     name: Prepare the Pages artifact
