@@ -8,21 +8,11 @@
   "actual_branches": [
     "chore/align-current-packages",
     "development",
-    "genesis/universe-foundation",
-    "genesis/universe-foundation-final",
-    "genesis/universe-foundation-v2",
-    "genesis/universe-foundation-v3",
-    "genesis/universe-foundation-v4",
-    "genesis/universe-foundation-v5",
-    "genesis/universe-foundation-v6",
-    "genesis/universe-foundation-v7",
-    "genesis/universe-foundation-v8",
-    "genesis/universe-foundation-v9",
     "master"
   ],
-  "branch_count": 13,
+  "branch_count": 3,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-12-06T13:29:19Z",
-  "workflow_run": "https://github.com/TrentBest/Workshop/actions/runs/47655234232",
-  "triggering_commit": "2fa51335fcabe5da04b8b912762df5be198d6926"
+  "evaluated_at": "2026-12-06T21:03:31Z",
+  "workflow_run": "https://github.com/TrentBest/Workshop/actions/runs/47701176303",
+  "triggering_commit": "dc7455a8683f97b8653ddf880e5ccafa144a3dfa"
 }
