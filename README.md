@@ -44,17 +44,19 @@ The integration tests currently prove:
 - the bundle can be composed by FSM_COS into a RuntimeAssembly;
 - its compiled assembly bytes can be hashed and persisted as a repository artifact;
 - the artifact can be retrieved and byte-for-byte verified through the local filesystem repository;
-- the assembly materializer can instantiate the artifact as a MicroBundle;
-- the materialized bundle can be composed by FSM_COS using its stable runtime ID, independently of the repository-local storage ID.
+- the production `RestMicroBundleRepository` can retrieve the artifact through the REST transport contract (the test uses a deterministic in-memory `IRestTransport`, not a live HTTP server);
+- the production `RestMicroBundleCatalog` can preload and materialize the artifact, validate its runtime identity and version, and expose it to FSM_COS;
+- the materialized bundle can be composed by FSM_COS using its stable runtime ID, independently of the repository-local storage ID;
+- the REST request uses the exact artifact route and storage address expected by the repository contract.
 
 The repository storage handle used by the test is deliberately different from the Workshop runtime ID. This protects the identity boundary: storage identity is not runtime identity.
 
 ## What is not yet proven
 
-The passing test uses the local filesystem repository and a test-local catalog to bridge the materialized bundle into FSM_COS. It does **not** yet exercise the production `RestMicroBundleCatalog`, remote REST transport, Azure storage, publisher authorization, or a complete Experience publication/activation flow.
+The test proves the production REST repository/catalog code path against a deterministic transport double. It does **not** yet prove a live HTTP server or network deployment, Azure storage, publisher authorization, artifact signing/trust policy, or a complete Experience publication/activation flow.
 
-The next integration proof should exercise the production REST catalog and transport boundary, then separately validate the Experience publication path. A SHA-256 match proves byte integrity, not publisher identity or code safety; assembly materialization executes trusted bundle code in-process.
+A SHA-256 match proves byte integrity, not publisher identity or code safety; assembly materialization executes trusted bundle code in-process. Publisher authorization and trust policy must remain separate, explicit gates before artifacts are allowed to execute.
 
 ## Next composition step
 
-Once the production repository delivery path is proven, add a second independently published MicroBundle and make **this** bundle request it by stable ID. No sibling project reference should be introduced for that concrete dependency.
+The next implementation proof is the Experience publication/activation path: trace how an Experience declares its MicroBundle roots, how the host resolves and preloads the dependency closure, and how approval/trust is enforced before materialization and execution. Add a second independently published MicroBundle only when that path requires it, and express its concrete dependency by stable ID rather than a sibling project reference.
