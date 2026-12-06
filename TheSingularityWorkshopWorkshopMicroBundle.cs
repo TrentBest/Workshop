@@ -3,12 +3,12 @@ using TheSingularityWorkshop.MicroBundleDomain;
 namespace TheSingularityWorkshop.Workshop;
 
 /// <summary>
-/// The zeroth MicroBundle: the identity and composition root of The Singularity Workshop.
+/// The zeroth MicroBundle identity anchor for The Singularity Workshop.
 /// </summary>
 /// <remarks>
 /// This bundle deliberately knows nothing about concrete sibling MicroBundles.
-/// Its dependency list is expressed only as stable, version-pinned MicroBundle requests,
-/// allowing the composition boundary to connect independently authored artifacts.
+/// Its dependency list is expressed only as stable, version-pinned MicroBundle requests.
+/// FSM_COS owns composition; this bundle does not orchestrate or execute other bundles.
 /// </remarks>
 public sealed class TheSingularityWorkshopMicroBundle : IMicroBundle
 {
