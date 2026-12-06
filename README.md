@@ -16,21 +16,36 @@ The Pages workflow validates the site on development pushes and pull requests. P
 
 See [Pages experience contract](docs/PAGES_EXPERIENCE.md) for the presentation and publication boundary.
 
-## Boundary
+## Current architectural role
+
+This repository is an independently packageable, host-neutral MicroBundle identity and an integration/test harness. It is **not** the Hub, a general workflow executor, or an application host today. The open [role-boundary audit](https://github.com/TrentBest/Workshop/issues/2) records the distinction.
+
+- **MicroBundleDomain** owns the bundle contract and stable dependency request semantics.
+- **MicroBundleRepository** owns opaque artifact addressing and storage/retrieval.
+- **FSM_COS** owns MicroBundle resolution, loading, arbitration, and RuntimeAssembly composition.
+- **FSM_Execution** owns general Hub workflow validation, sequencing, cancellation, status, and structured outcomes.
+- **GUI** is optional semantic presentation selected by a host; it does not own execution state.
+- **The host** decides what to present and when to execute an approved composition.
 
 ```text
-The Singularity Workshop
-        |
-        | stable MicroBundle IDs
-        v
-     FSM_COS
-        |
-        | resolve independently published artifacts
-        v
- MicroBundleRepository
+Workshop MicroBundle
+       |
+       | build assembly + SHA-256 identity
+       v
+MicroBundleRepository (opaque bytes)
+       |
+       | host retrieves, verifies, materializes
+       v
+FSM_COS (compose RuntimeAssembly)
+       |
+       v
+Host / application
+       |
+       +--> FSM_Execution for Hub workflows
+       +--> GUI when the host chooses human presentation
 ```
 
-The Workshop bundle does not reference another concrete MicroBundle package. That is deliberate. A future dependency is represented by a stable ID and resolved at the composition boundary.
+The Workshop bundle does not reference another concrete MicroBundle package. That is deliberate. Any future dependency is expressed by stable ID and resolved at the host's composition boundary. Composition is not general workflow execution, and this bundle does not perform either operation itself.
 
 ## Zeroth identity
 
@@ -44,7 +59,7 @@ The word **zeroth** is an architectural role, not a zero-valued ID. MicroBundle 
 
 ## Current implementation scope
 
-The current production type is an identity-and-composition shell. It exposes the stable descriptor and an empty dependency list; `Load` validates its context, and `Arbitrate` returns `false`. It does not yet expose an editor UI, authoring services, Experience admission/publication, or a runnable world. Those capabilities belong at their owning domain boundaries and must be added only through verified contracts.
+The current production type is an identity anchor, not an orchestration engine. It exposes the stable descriptor and an empty dependency list; `Load` validates its context, and `Arbitrate` returns `false`. It does not yet expose an editor UI, authoring services, Experience admission/publication, a host, or a runnable world. FSM_COS performs composition; FSM_Execution owns general workflow execution; GUI remains optional presentation. Those capabilities belong at their owning domain boundaries and must be added only through verified contracts.
 
 ## Verified behavior
 
