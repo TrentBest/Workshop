@@ -1,6 +1,6 @@
 # Workshop Forge Pages experience
 
-**Repository role:** The zeroth MicroBundle and first composition-root proof.  
+**Repository role:** The zeroth MicroBundle identity and artifact-to-FSM_COS composition proof.  
 **Visitor identity:** The Forge — a threshold where identity becomes an artifact and an artifact becomes a composed capability.  
 **Implementation:** `docs/site/index.html`  
 **Workflow:** `.github/workflows/pages.yml`  
