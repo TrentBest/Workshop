@@ -1,0 +1,110 @@
+name: Workshop Pages — Verify & Publish the Forge
+
+on:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: Publish the verified Forge artifact through CiAi (requires Pages to be enabled)
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: workshop-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify the Forge experience
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Validate the entry point and visitor contract
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          root = Path("docs/site")
+          entry = root / "index.html"
+          if not entry.is_file():
+              raise SystemExit("Missing Workshop Forge entry point.")
+          html = entry.read_text(encoding="utf-8")
+          required = [
+              '<html lang="en">',
+              'name="viewport"',
+              'id="title"',
+              'id="proof"',
+              'aria-label="Illustrative artifact composition diagram"',
+              'prefers-reduced-motion:reduce',
+              'THE SINGULARITY WORKSHOP',
+              'JAZZ HANDS',
+              'development',
+              'master',
+              '47557789314',
+              '47557789313',
+          ]
+          for marker in required:
+              if marker not in html:
+                  raise SystemExit(f"Forge experience is missing required content: {marker}")
+          if 'http-equiv="refresh"' in html.lower():
+              raise SystemExit("The Forge root must not be a meta-refresh redirect.")
+
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.hrefs = []
+              def handle_starttag(self, tag, attrs):
+                  values = dict(attrs)
+                  if tag in ("a", "link") and values.get("href"):
+                      self.hrefs.append(values["href"])
+
+          parser = Links()
+          parser.feed(html)
+          for href in parser.hrefs:
+              if href.startswith(("https://", "http://", "mailto:", "#")):
+                  continue
+              target = (entry.parent / href.split("#", 1)[0].split("?", 1)[0]).resolve()
+              if not target.is_relative_to(root.resolve()) or not target.exists():
+                  raise SystemExit(f"Broken local link: {href}")
+          print(f"Validated Workshop Forge entry point and {len(parser.hrefs)} links.")
+          PY
+      - name: Ensure source evidence links are present
+        run: |
+          grep -q 'Workshop/actions/runs/47557789314' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47557789313' docs/site/index.html
+
+  upload:
+    name: Prepare the Pages artifact
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Upload the Workshop Forge
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs/site
+
+  deploy:
+    name: Deploy through CiAi
+    needs: upload
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy
+    permissions:
+      pages: write
+      id-token: write
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@d5df3d2523b1fb9e27deaf04c984388adb31f36f
