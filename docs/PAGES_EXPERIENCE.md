@@ -40,7 +40,7 @@ The Pages workflow:
 - pins the reusable CiAi workflow to immutable commit `d5df3d2523b1fb9e27deaf04c984388adb31f36f`;
 - does not change repository visibility, Pages settings, default branch, or any release/package state.
 
-**Hosting state (2026-12-06):** the repository is public and GitHub reports Pages enabled. The candidate destination is `https://trentbest.github.io/Workshop/`, but no Forge artifact has been deployed and the live URL has not been verified. The last validation run passed on source `41d29b0260acc7326e0dacf4dd638e7008f0f643`; its artifact-upload and deploy jobs were correctly skipped because it was a push. First publication remains gated on StoryBuilder coordination and a deliberate manual dispatch with `deploy=true`.
+**Hosting state (2026-12-06):** the repository is public and GitHub reports Pages enabled. The candidate destination is `https://trentbest.github.io/Workshop/`, but no Forge artifact has been deployed and the live URL has not been verified. The exact-head Pages validation passed on source `d0473f0ebf5b1de971b85c0b51af2f6c362b7f85` ([run #13](https://github.com/TrentBest/Workshop/actions/runs/47701713353)); its artifact-upload and deploy jobs were correctly skipped because it was a push. The source-integration and published-package consumer jobs also passed ([Build #29](https://github.com/TrentBest/Workshop/actions/runs/47701713057)). First publication remains gated on StoryBuilder coordination and a deliberate manual dispatch with `deploy=true`.
 
 ## Accessibility and responsive behavior
 
