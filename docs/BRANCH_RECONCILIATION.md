@@ -1,64 +1,39 @@
 # Workshop branch reconciliation
 
-**Audit date:** 2026-12-06 (refreshed after the current development changes)  
+**Audit date:** 2026-12-06 (after owner cleanup)  
 **Repository:** `TrentBest/Workshop`  
 **Canonical branches:** `development` and `master`  
 **Policy:** exactly two persistent branches; owner performs deletion.
 
-## Inventory observed
+## Current inventory
 
-The remote branch inventory contained 13 branches:
+The owner has removed all ten redundant `genesis/*` branches. The live remote inventory now contains three branches:
 
-| Branch | Head SHA | Relationship to development | PR / disposition |
-|---|---|---|---|
-| `development` | `21ed87bcbb575546098d0bd86b47e21d8e6b279d` at refreshed inventory | Canonical active branch; subsequent commits continue here | Keep |
-| `master` | `dc7455a8683f97b8653ddf880e5ccafa144a3dfa` | Canonical published baseline | Keep |
-| `genesis/universe-foundation` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Exact common root; 0 commits ahead / 42 behind development | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-final` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v2` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v3` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v4` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v5` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v6` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v7` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v8` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
-| `genesis/universe-foundation-v9` | `dfd602db94a7c84d2db4cec20acb815c8a6044dc` | Same exact common root; 0 ahead / 42 behind | No open PR; ready for owner deletion |
-| `chore/align-current-packages` | `70ac72dc1843a9c34913ace858f03017b32ea1ef` | Diverged: 1 commit ahead / 36 behind; its only unique commit changes package versions | Open [PR #1](https://github.com/TrentBest/Workshop/pull/1); close PR before deleting branch |
+| Branch | Head SHA | Disposition |
+|---|---|---|
+| `development` | `41d29b0260acc7326e0dacf4dd638e7008f0f643` at last completed CI evidence | Keep — active source |
+| `master` | Current published baseline; latest observed head `88e725208211312270dd4b9907a4a57541be05a0` | Keep — immutable release baseline |
+| `chore/align-current-packages` | `70ac72dc1843a9c34913ace858f03017b32ea1ef` | Superseded; open PR #1 must be closed before owner deletes this branch |
 
-The ten `genesis/*` branches all point to the same root commit. That commit is an ancestor of current `development`; the compare reports zero commits unique to the genesis side. The complete open-PR inventory contained only PR #1, whose head is `chore/align-current-packages`.
+The required two-branch policy is not yet satisfied because the superseded chore branch and its open PR remain.
 
-## Preservation of the chore branch's useful change
+## PR #1 disposition
 
-PR #1 proposes changing the package references to FSM_COS `0.1.0-alpha.5` and MicroBundleDomain `1.0.1`. The current development branch has now preserved and improved that intent without importing the stale branch:
+[PR #1 — chore: align current published package dependencies](https://github.com/TrentBest/Workshop/pull/1) is **not to be merged**. Its useful dependency update has been carried forward and improved on `development`:
 
-- FSM_COS package fallback: `0.1.0-alpha.6`, the latest package listed on the NuGet publisher page at audit time;
+- FSM_COS package fallback: `0.1.0-alpha.6`;
 - MicroBundleDomain package fallback: `1.0.1`;
 - conditional source-mode project references remain intact;
-- CI now has a separate package-mode consumer build in addition to the full source-integration test job.
+- CI now separately validates development-source integration and the published-package consumer build.
 
-The package-mode build and the current Pages validation are still pending against the latest development head. Do not close PR #1 or delete its branch until those checks finish successfully. The PR is not mergeable as-is and must not be merged.
+The current completed Build and test run [#28](https://github.com/TrentBest/Workshop/actions/runs/47692292670) passed both jobs:
+- .NET 10 source integration tests;
+- .NET 10 published-package consumer build.
 
-## Owner deletion instructions
+**Owner action:** close PR #1 as superseded, then delete `chore/align-current-packages`. Do not merge it. No further branch cleanup is needed after that; the expected inventory is exactly `development` and `master`.
 
-**READY FOR OWNER DELETION — OWNER ACTION**
+## Policy verification
 
-The following ten branches can be deleted by the owner now. They have no open PRs and contain no commits unique from the preserved development history:
+The earlier Sith Policy failure on development occurred before the ten genesis branches were removed. A subsequent policy run was triggered by the owner's branch deletions and is being checked against the reduced inventory. Re-run [Sith Policy](https://github.com/TrentBest/Workshop/actions/workflows/sith-policy.yml) after PR #1 is closed and its branch is deleted.
 
-- `TrentBest/Workshop:genesis/universe-foundation`
-- `TrentBest/Workshop:genesis/universe-foundation-final`
-- `TrentBest/Workshop:genesis/universe-foundation-v2`
-- `TrentBest/Workshop:genesis/universe-foundation-v3`
-- `TrentBest/Workshop:genesis/universe-foundation-v4`
-- `TrentBest/Workshop:genesis/universe-foundation-v5`
-- `TrentBest/Workshop:genesis/universe-foundation-v6`
-- `TrentBest/Workshop:genesis/universe-foundation-v7`
-- `TrentBest/Workshop:genesis/universe-foundation-v8`
-- `TrentBest/Workshop:genesis/universe-foundation-v9`
-
-**Do not delete yet:** `TrentBest/Workshop:chore/align-current-packages`. First allow the current package-mode consumer build to pass, then close [PR #1](https://github.com/TrentBest/Workshop/pull/1), and only then delete its head branch.
-
-Neither canonical branch was changed. No branch was deleted, no PR was closed or merged, and no release or deployment was performed by this audit.
-
-## Revalidation after owner cleanup
-
-After the owner deletes the ten genesis branches (and later closes PR #1 and deletes the chore branch), rerun [Sith Policy](https://github.com/TrentBest/Workshop/actions/workflows/sith-policy.yml). The required final inventory is exactly `development` and `master`.
+Neither canonical branch was changed by this reconciliation. No branch deletion, PR closure/merge, package release, or deployment was performed by this audit.
