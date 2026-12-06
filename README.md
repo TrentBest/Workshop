@@ -67,7 +67,7 @@ The development-source CI workflow checks out the current `development` branches
 
 The integration tests currently prove:
 
-- the Workshop bundle implements the current MicroBundleDomain contract;
+- the Workshop bundle implements the current MicroBundleDomain contract;\n- identity-contract tests verify that `Load` accepts a host context without requesting configuration and `Arbitrate` declines composition in rounds 0–2;
 - the bundle can be composed by FSM_COS into a RuntimeAssembly;
 - its compiled assembly bytes can be hashed and persisted as a repository artifact;
 - the artifact can be retrieved and byte-for-byte verified through the local filesystem repository;
