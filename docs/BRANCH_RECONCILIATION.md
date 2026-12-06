@@ -40,7 +40,7 @@ The package-mode build and the current Pages validation are still pending agains
 
 ## Owner deletion instructions
 
-<badge>READY FOR OWNER DELETION</badge>
+**READY FOR OWNER DELETION — OWNER ACTION**
 
 The following ten branches can be deleted by the owner now. They have no open PRs and contain no commits unique from the preserved development history:
 
