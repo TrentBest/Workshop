@@ -46,6 +46,6 @@ The Pages workflow:
 
 - Semantic landmarks, headings, labels, and links are present.
 - The SVG forge includes a text alternative.
-- Motion is decorative and disabled by `prefers-reduced-motion`.
+- The arrival sequence, forge orbit, and station motion are decorative; `prefers-reduced-motion` removes animation and transitions without hiding content.\n- Keyboard focus is visibly indicated on every navigation and action link.
 - Desktop uses a fixed-stage layout; smaller screens reflow into a readable vertical layout.
 - Core identity, evidence, and navigation remain plain HTML and do not require JavaScript.

@@ -15,6 +15,12 @@
     .stars,.stars:before,.stars:after{position:fixed;inset:0;pointer-events:none;content:"";background-image:radial-gradient(1px 1px at 8% 18%,#d7e7ff99 99%,transparent),radial-gradient(1px 1px at 77% 13%,#fff8 99%,transparent),radial-gradient(1px 1px at 88% 71%,#b9dfff99 99%,transparent),radial-gradient(1px 1px at 22% 79%,#fff7 99%,transparent),radial-gradient(1px 1px at 49% 9%,#fff9 99%,transparent);background-size:440px 360px;opacity:.55;animation:drift 90s linear infinite}
     .stars:before{transform:scale(1.7);opacity:.35;animation-duration:150s}.stars:after{transform:scale(2.4);opacity:.22;animation-duration:210s}
     @keyframes drift{to{transform:translate3d(-35px,24px,0)}}
+    @keyframes arrival{from{opacity:0;transform:translateY(14px) scale(.99);filter:blur(4px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+    header,.intro-panel,.forge,.proof,footer{animation:arrival .85s cubic-bezier(.2,.7,.2,1) both}
+    header{animation-delay:.05s}.intro-panel{animation-delay:.16s}.forge{animation-delay:.28s}.proof{animation-delay:.42s}footer{animation-delay:.56s}
+    a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:4px}
+    .action{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+    .action:hover,.action:focus-visible{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 8px 24px #0007}
     .shell{position:relative;z-index:1;min-height:100vh;max-width:1600px;margin:auto;padding:clamp(16px,2.2vw,34px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(12px,2vh,24px)}
     header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #52617b66;padding-bottom:14px}
     .brand{display:flex;align-items:center;gap:12px;letter-spacing:.16em;font-size:11px;font-weight:800;text-transform:uppercase}
@@ -63,7 +69,7 @@
     @keyframes clap{50%{transform:rotate(10deg) scale(1.12)}}
     @media(max-width:1050px){body{overflow:auto}.shell{min-height:100vh}main{grid-template-columns:1fr 1fr}.forge{grid-column:1/-1;grid-row:1;min-height:390px}.intro-panel{grid-column:1}.proof{grid-column:2;grid-row:2}.station.vault-node{right:3%}}
     @media(max-width:650px){.shell{padding:16px;min-height:100vh}header{align-items:flex-start}.nav{display:none}main{display:flex;flex-direction:column;align-items:stretch}.forge{order:0;min-height:300px}.intro-panel{order:1}.proof{order:2;border-left:0;border-top:1px solid #52617b66;padding:18px 0 0}.station{min-width:110px;padding:8px}.station b{font-size:8px}.station small{font-size:8px}.station.identity-node{top:4%;left:0}.station.vault-node{right:0;top:38%}.station.assembly-node{bottom:3%;left:4%}.identity{max-width:none}footer{align-items:flex-start;flex-direction:column}.core{width:100%}}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
@@ -150,7 +156,7 @@
     <footer>
       <span><strong>THE SINGULARITY WORKSHOP</strong> · Zeroth MicroBundle · source-owned experience</span>
       <span>Illustrative forge diagram · engineering truth remains in source and CI</span>
-      <a class="jazz" href="https://github.com/TrentBest/StoryBuilder" aria-label="Jazz hands — StoryBuilder coordinates the connected Workshop universe"><span aria-hidden="true">👐</span> JAZZ HANDS</a>
+      <a class="jazz" href="https://trentbest.github.io/StoryBuilder/" aria-label="Jazz hands — StoryBuilder coordinates the connected Workshop universe"><span aria-hidden="true">👐</span> JAZZ HANDS</a>
     </footer>
   </div>
 </body>
