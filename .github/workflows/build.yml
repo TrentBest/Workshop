@@ -76,3 +76,16 @@ jobs:
       - name: Restore, build, and test against development source
         working-directory: Workshop
         run: dotnet test tests/TheSingularityWorkshop.Workshop.Tests/TheSingularityWorkshop.Workshop.Tests.csproj --configuration Release -p:WorkshopUseRepositorySources=true
+
+  package-consumer:
+    name: .NET 10 published-package consumer build
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out Workshop
+        uses: actions/checkout@v7
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore and build against published NuGet dependencies
+        run: dotnet build TheSingularityWorkshop.Workshop.csproj --configuration Release
