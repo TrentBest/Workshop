@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080b14">
+  <meta name="description" content="Enter the Workshop Forge: the zeroth MicroBundle, its artifact path, and the evidence behind its composition proof.">
+  <title>The Singularity Workshop — The Forge</title>
+  <style>
+    :root{color-scheme:dark;--ink:#edf4ff;--muted:#9eacc5;--line:#34445e;--gold:#f5c66d;--cyan:#75e4ee;--violet:#a995ff;--red:#ff7188;--panel:#111a2a}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:#080b14;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    body{min-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#17243a 0,#0b1220 38%,#070a12 78%)}
+    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+    .stars,.stars:before,.stars:after{position:fixed;inset:0;pointer-events:none;content:"";background-image:radial-gradient(1px 1px at 8% 18%,#d7e7ff99 99%,transparent),radial-gradient(1px 1px at 77% 13%,#fff8 99%,transparent),radial-gradient(1px 1px at 88% 71%,#b9dfff99 99%,transparent),radial-gradient(1px 1px at 22% 79%,#fff7 99%,transparent),radial-gradient(1px 1px at 49% 9%,#fff9 99%,transparent);background-size:440px 360px;opacity:.55;animation:drift 90s linear infinite}
+    .stars:before{transform:scale(1.7);opacity:.35;animation-duration:150s}.stars:after{transform:scale(2.4);opacity:.22;animation-duration:210s}
+    @keyframes drift{to{transform:translate3d(-35px,24px,0)}}
+    .shell{position:relative;z-index:1;min-height:100vh;max-width:1600px;margin:auto;padding:clamp(16px,2.2vw,34px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(12px,2vh,24px)}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #52617b66;padding-bottom:14px}
+    .brand{display:flex;align-items:center;gap:12px;letter-spacing:.16em;font-size:11px;font-weight:800;text-transform:uppercase}
+    .sigil{width:34px;height:34px;border:1px solid #f5c66d99;border-radius:50%;display:grid;place-items:center;color:var(--gold);box-shadow:0 0 22px #f5c66d30;font-size:18px}
+    .nav{display:flex;gap:clamp(10px,2vw,28px);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+    main{display:grid;grid-template-columns:minmax(240px,.78fr) minmax(340px,1.25fr) minmax(250px,.8fr);gap:clamp(12px,2vw,30px);align-items:center;min-height:0}
+    .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:800}
+    h1{font-size:clamp(38px,5.2vw,76px);line-height:.94;letter-spacing:-.065em;margin:14px 0 18px;max-width:600px}
+    h1 span{display:block;color:var(--gold);font-weight:500}
+    .intro{color:#c0cce0;line-height:1.65;font-size:clamp(13px,1.1vw,16px);max-width:440px}
+    .identity{margin-top:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:440px}
+    .metric{border:1px solid #52617b88;background:#0c1422c9;padding:12px 14px;border-radius:12px}
+    .metric small{display:block;color:var(--muted);font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+    .metric strong{display:block;margin-top:5px;font:700 17px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink)}
+    .forge{position:relative;min-height:440px;display:grid;place-items:center;isolation:isolate}
+    .forge:before{content:"";position:absolute;width:min(92%,540px);aspect-ratio:1;border-radius:50%;border:1px solid #75e4ee33;box-shadow:0 0 90px #75e4ee14,inset 0 0 80px #75e4ee0c;animation:breath 6s ease-in-out infinite}
+    .forge:after{content:"";position:absolute;width:min(72%,410px);aspect-ratio:1;border-radius:50%;border:1px dashed #f5c66d66;animation:spin 70s linear infinite}
+    @keyframes breath{50%{transform:scale(1.035);opacity:.65}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .core{width:min(88%,500px);position:relative;z-index:2;filter:drop-shadow(0 20px 40px #0009)}
+    .core svg{width:100%;height:auto;overflow:visible}
+    .orbit{position:absolute;z-index:3;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan);top:17%;left:22%;animation:orbit 9s ease-in-out infinite}
+    @keyframes orbit{50%{transform:translate(270px,220px)}}
+    .station{position:absolute;z-index:4;border:1px solid #63748d88;background:#0b1422e8;backdrop-filter:blur(10px);border-radius:12px;padding:10px 12px;min-width:135px;box-shadow:0 12px 35px #0006}
+    .station b{display:block;font-size:10px;letter-spacing:.13em;text-transform:uppercase}
+    .station small{display:block;margin-top:5px;color:var(--muted);font-size:10px}
+    .station.identity-node{top:10%;left:0}.station.vault-node{right:-1%;top:39%}.station.assembly-node{bottom:8%;left:9%}
+    .station i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--gold);box-shadow:0 0 10px currentColor}
+    .proof{border-left:1px solid #52617b66;padding-left:clamp(14px,2vw,28px)}
+    .proof h2{font-size:19px;letter-spacing:-.02em;margin:8px 0 18px}
+    .proofline{padding:13px 0;border-top:1px solid #52617b66}
+    .proofline:first-of-type{border-top:0}
+    .proofline .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .proofline b{font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+    .state{font-size:9px;font-weight:900;letter-spacing:.12em;padding:5px 7px;border-radius:5px;background:#173b34;color:#89f0c5}
+    .state.warn{background:#44202c;color:#ff9bad}
+    .proofline p{margin:7px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+    .proofline code{font-size:10px;color:#d8e5f7;overflow-wrap:anywhere}
+    .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .action{display:inline-flex;align-items:center;justify-content:center;border:1px solid #71829d88;border-radius:999px;padding:10px 13px;color:var(--ink);font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:#111b2b}
+    .action.primary{border-color:#f5c66d99;background:#f5c66d;color:#17120a;font-weight:900}
+    footer{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #52617b66;padding-top:12px;color:#8190a9;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+    footer strong{color:#f4d58f}
+    .jazz{display:inline-flex;align-items:center;gap:7px;color:#ffe6a3;border:1px solid #f4cf7880;border-radius:999px;padding:6px 10px;background:#0b111e}
+    .jazz span{font-size:17px;display:inline-block;transform-origin:50% 70%;animation:clap 1.8s ease-in-out infinite}
+    @keyframes clap{50%{transform:rotate(10deg) scale(1.12)}}
+    @media(max-width:1050px){body{overflow:auto}.shell{min-height:100vh}main{grid-template-columns:1fr 1fr}.forge{grid-column:1/-1;grid-row:1;min-height:390px}.intro-panel{grid-column:1}.proof{grid-column:2;grid-row:2}.station.vault-node{right:3%}}
+    @media(max-width:650px){.shell{padding:16px;min-height:100vh}header{align-items:flex-start}.nav{display:none}main{display:flex;flex-direction:column;align-items:stretch}.forge{order:0;min-height:300px}.intro-panel{order:1}.proof{order:2;border-left:0;border-top:1px solid #52617b66;padding:18px 0 0}.station{min-width:110px;padding:8px}.station b{font-size:8px}.station small{font-size:8px}.station.identity-node{top:4%;left:0}.station.vault-node{right:0;top:38%}.station.assembly-node{bottom:3%;left:4%}.identity{max-width:none}footer{align-items:flex-start;flex-direction:column}.core{width:100%}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="shell">
+    <header>
+      <div class="brand"><span class="sigil" aria-hidden="true">✧</span><span>The Singularity Workshop<br><small style="color:#8fa0ba;font-weight:500;letter-spacing:.22em">A forge for composed capability</small></span></div>
+      <nav class="nav" aria-label="Workshop destinations"><a href="https://github.com/TrentBest/Workshop">Source</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository">Artifact Vault</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS">Assembly Hall</a></nav>
+    </header>
+    <main>
+      <section class="intro-panel" aria-labelledby="title">
+        <div class="eyebrow">Threshold 00 · The Zeroth Bundle</div>
+        <h1 id="title">Enter the <span>Forge.</span></h1>
+        <p class="intro">Before a world can be assembled, its capabilities need an identity. The Workshop begins at the smallest possible threshold: one independently addressable MicroBundle, carried as an immutable artifact, ready for a host to compose.</p>
+        <div class="identity" aria-label="Zeroth bundle identity">
+          <div class="metric"><small>Bundle identity</small><strong>2110</strong></div>
+          <div class="metric"><small>Bundle version</small><strong>1.0.0</strong></div>
+          <div class="metric"><small>Provider</small><strong style="font-size:13px">the-singularity-workshop</strong></div>
+          <div class="metric"><small>Dependencies</small><strong>0</strong></div>
+        </div>
+        <div class="actions">
+          <a class="action primary" href="#proof">Inspect the proof</a>
+          <a class="action" href="https://github.com/TrentBest/Workshop/tree/development">Explore source</a>
+        </div>
+      </section>
+
+      <section class="forge" aria-label="Illustrative artifact composition diagram">
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="station identity-node"><b><i></i>Identity</b><small>Stable bundle ID · 2110</small></div>
+        <div class="station vault-node"><b><i style="background:var(--cyan)"></i>Artifact Vault</b><small>Hash-addressed bytes</small></div>
+        <div class="station assembly-node"><b><i style="background:var(--violet)"></i>Assembly Hall</b><small>FSM_COS · RuntimeAssembly</small></div>
+        <div class="core">
+          <svg viewBox="0 0 560 500" role="img" aria-labelledby="forge-title forge-desc">
+            <title id="forge-title">The Workshop Forge</title>
+            <desc id="forge-desc">An illustrative anvil-shaped core inside three orbiting rings, representing identity, artifact delivery, and composition.</desc>
+            <defs>
+              <linearGradient id="anvil" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7e7f5"/><stop offset=".42" stop-color="#617d9e"/><stop offset="1" stop-color="#1b2b42"/></linearGradient>
+              <linearGradient id="fire" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ef8e48"/><stop offset=".5" stop-color="#f5c66d"/><stop offset="1" stop-color="#75e4ee"/></linearGradient>
+              <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <ellipse cx="280" cy="420" rx="170" ry="25" fill="#000" opacity=".45"/>
+            <ellipse cx="280" cy="260" rx="205" ry="190" fill="none" stroke="#75e4ee" stroke-opacity=".25" stroke-width="2"/>
+            <ellipse cx="280" cy="260" rx="170" ry="155" fill="none" stroke="#f5c66d" stroke-opacity=".45" stroke-dasharray="5 10" stroke-width="2"/>
+            <path d="M110 160 Q280 20 450 160" fill="none" stroke="#a995ff" stroke-opacity=".45" stroke-width="2"/>
+            <g filter="url(#glow)">
+              <path d="M205 176 L355 176 L337 216 L223 216 Z" fill="url(#anvil)" stroke="#e8f3ff" stroke-opacity=".8" stroke-width="2"/>
+              <path d="M230 218 L330 218 L312 340 L248 340 Z" fill="url(#anvil)" stroke="#b9d4ed" stroke-opacity=".7" stroke-width="2"/>
+              <path d="M248 340 L312 340 L350 385 L210 385 Z" fill="#273d59" stroke="#90abc8" stroke-width="2"/>
+              <path d="M235 176 L260 137 L280 112 L300 137 L325 176" fill="none" stroke="url(#fire)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M260 174 Q247 137 280 88 Q314 138 300 174" fill="none" stroke="url(#fire)" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <g fill="#f5c66d"><circle cx="130" cy="255" r="5"/><circle cx="421" cy="284" r="4"/><circle cx="280" cy="63" r="5"/></g>
+            <g stroke="#75e4ee" stroke-opacity=".7" fill="none"><path d="M130 255 L184 255 L205 216"/><path d="M421 284 L365 284 L330 260"/><path d="M280 63 L280 88"/></g>
+            <text x="280" y="452" fill="#d8e7f8" text-anchor="middle" font-size="12" letter-spacing="5">IDENTITY → ARTIFACT → COMPOSITION</text>
+          </svg>
+        </div>
+      </section>
+
+      <aside class="proof" id="proof" aria-labelledby="proof-title">
+        <div class="eyebrow">Evidence Console · Exact revisions</div>
+        <h2 id="proof-title">The forge is small.<br>Its proof is real.</h2>
+        <div class="proofline">
+          <div class="top"><b>Artifact → REST catalog → FSM_COS</b><span class="state">VERIFIED</span></div>
+          <p>Production REST repository/catalog path tested with a deterministic transport and filesystem-backed artifact.</p>
+          <p><a href="https://github.com/TrentBest/Workshop/actions/runs/47557789314">Build #14 · 6 tests passed</a></p>
+        </div>
+        <div class="proofline">
+          <div class="top"><b>Permanent branch policy</b><span class="state warn">CLEANUP</span></div>
+          <p>13 branches observed; policy requires exactly <code>development</code> and <code>master</code>. No branch was deleted by automation.</p>
+          <p><a href="https://github.com/TrentBest/Workshop/actions/runs/47557789313">Sith Policy run #55</a></p>
+        </div>
+        <div class="proofline">
+          <div class="top"><b>Scope boundary</b><span class="state warn">IN PROGRESS</span></div>
+          <p>Live HTTP hosting, publisher trust, Azure delivery, and Experience publication/activation are not yet proven.</p>
+          <p><a href="https://github.com/TrentBest/Workshop/blob/development/README.md">Read the verified boundary</a></p>
+        </div>
+        <div class="actions">
+          <a class="action primary" href="https://github.com/TrentBest/Workshop/actions">Open all evidence</a>
+          <a class="action" href="https://github.com/TrentBest/StoryBuilder/issues/21">Enter the shared story</a>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <span><strong>THE SINGULARITY WORKSHOP</strong> · Zeroth MicroBundle · source-owned experience</span>
+      <span>Illustrative forge diagram · engineering truth remains in source and CI</span>
+      <a class="jazz" href="https://github.com/TrentBest/StoryBuilder" aria-label="Jazz hands — StoryBuilder coordinates the connected Workshop universe"><span aria-hidden="true">👐</span> JAZZ HANDS</a>
+    </footer>
+  </div>
+</body>
+</html>
