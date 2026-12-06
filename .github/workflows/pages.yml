@@ -46,6 +46,8 @@ jobs:
               'id="proof"',
               'aria-label="Illustrative artifact composition diagram"',
               'prefers-reduced-motion:reduce',
+              '@keyframes arrival',
+              'a:focus-visible',
               'THE SINGULARITY WORKSHOP',
               'JAZZ HANDS',
               'development',
