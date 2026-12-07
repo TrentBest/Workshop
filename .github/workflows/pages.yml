@@ -43,7 +43,19 @@ jobs:
               '<html lang="en">',
               'name="viewport"',
               'id="title"',
-              'id="proof"',\n              'id="arrival"',\n              'id="arrival-skip"',\n              'id="arrival-replay"',\n              'id="arrival-enter"',\n              'Threshold 1 of 5',\n              'prefers-reduced-motion: reduce',
+              'id="proof"',
+              'id="arrival"',
+              'id="arrival-skip"',
+              'id="arrival-replay"',
+              'id="arrival-enter"',
+              'Threshold 1 of 5',
+              'prefers-reduced-motion: reduce',
+              'id="arrival"',
+              'id="arrival-skip"',
+              'id="arrival-replay"',
+              'id="arrival-enter"',
+              'Threshold 1 of 5',
+              'prefers-reduced-motion: reduce',
               'aria-label="Illustrative artifact composition diagram"',
               'prefers-reduced-motion:reduce',
               '@keyframes arrival',
@@ -52,9 +64,9 @@ jobs:
               'JAZZ HANDS',
               'development',
               'master',
-              '47728457486',
-              '47728454590',
-              '47728454849',
+              '47755604152',
+              '47755604107',
+              '47755604451',
           ]
           for marker in required:
               if marker not in html:
@@ -79,13 +91,23 @@ jobs:
               target = (entry.parent / href.split("#", 1)[0].split("?", 1)[0]).resolve()
               if not target.is_relative_to(root.resolve()) or not target.exists():
                   raise SystemExit(f"Broken local link: {href}")
-          print(f"Validated Workshop Forge entry point and {len(parser.hrefs)} links.")\n          scripts = [part.split('</script>', 1)[0] for part in html.split('<script>')[1:]]\n          if not scripts:\n              raise SystemExit("Missing arrival interaction script.")\n          Path('/tmp/workshop-forge-arrival.js').write_text(scripts[0], encoding='utf-8')
+          print(f"Validated Workshop Forge entry point and {len(parser.hrefs)} links.")
+          scripts = [part.split("</script>", 1)[0] for part in html.split("<script>")[1:]]
+          if not scripts:
+              raise SystemExit("Missing arrival interaction script.")
+          Path("/tmp/workshop-forge-arrival.js").write_text(scripts[0], encoding="utf-8")
+          scripts = [part.split('</script>', 1)[0] for part in html.split('<script>')[1:]]
+          if not scripts:
+              raise SystemExit("Missing arrival interaction script.")
+          Path('/tmp/workshop-forge-arrival.js').write_text(scripts[0], encoding='utf-8')
           PY
+      - name: Check arrival interaction script syntax
+        run: node --check /tmp/workshop-forge-arrival.js
       - name: Ensure source evidence links are present
         run: |
-          grep -q 'Workshop/actions/runs/47728457486' docs/site/index.html
-          grep -q 'Workshop/actions/runs/47728454590' docs/site/index.html
-          grep -q 'Workshop/actions/runs/47728454849' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47755604152' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47755604107' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47755604451' docs/site/index.html
 
   upload:
     name: Prepare the Pages artifact
