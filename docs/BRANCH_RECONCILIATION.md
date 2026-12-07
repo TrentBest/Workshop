@@ -1,6 +1,6 @@
 # Workshop branch reconciliation
 
-**Audit date:** 2026-12-06 (after owner cleanup)  
+**Audit date:** 2026-12-07 (after owner cleanup)  
 **Repository:** `TrentBest/Workshop`  
 **Canonical branches:** `development` and `master`  
 **Policy:** exactly two persistent branches; owner performs deletion.
@@ -11,7 +11,7 @@ The owner has removed all ten redundant `genesis/*` branches. The live remote in
 
 | Branch | Head SHA | Disposition |
 |---|---|---|
-| `development` | `ba9617ed1db48a402188f5b60202565b4c7b70df` at Build #52 | Keep — active source |
+| `development` | `0c677bccde38d70edc001c5cd911290447e9e552` at Build #56 | Keep — active source |
 | `master` | Current published baseline; latest observed head `88e725208211312270dd4b9907a4a57541be05a0` | Keep — immutable release baseline |
 | `chore/align-current-packages` | `70ac72dc1843a9c34913ace858f03017b32ea1ef` | Superseded; open PR #1 must be closed before owner deletes this branch |
 
@@ -26,7 +26,7 @@ The required two-branch policy is not yet satisfied because the superseded chore
 - conditional source-mode project references remain intact;
 - CI now separately validates development-source integration and the published-package consumer build.
 
-The current exact-head Build and test run [#52](https://github.com/TrentBest/Workshop/actions/runs/47728312917) passed both jobs (10/10 source integration tests):
+The current exact-head Build and test run [#52](https://github.com/TrentBest/Workshop/actions/runs/47728457486) passed both jobs (10/10 source integration tests):
 - .NET 10 source integration tests;
 - .NET 10 published-package consumer build.
 
@@ -34,6 +34,6 @@ The current exact-head Build and test run [#52](https://github.com/TrentBest/Wor
 
 ## Policy verification
 
-The earlier Sith Policy failure on development occurred before the ten genesis branches were removed. The exact-head policy run [#103](https://github.com/TrentBest/Workshop/actions/runs/47728312950) confirms the inventory is still non-compliant solely because `chore/align-current-packages` remains. Re-run [Sith Policy](https://github.com/TrentBest/Workshop/actions/workflows/sith-policy.yml) after PR #1 is closed and its branch is deleted.
+The earlier Sith Policy failure on development occurred before the ten genesis branches were removed. The exact-head policy run [#107](https://github.com/TrentBest/Workshop/actions/runs/47728454590) confirms the inventory is still non-compliant solely because `chore/align-current-packages` remains. Re-run [Sith Policy](https://github.com/TrentBest/Workshop/actions/workflows/sith-policy.yml) after PR #1 is closed and its branch is deleted.
 
 Neither canonical branch was changed by this reconciliation. No branch deletion, PR closure/merge, package release, or deployment was performed by this audit.
