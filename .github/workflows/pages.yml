@@ -52,8 +52,8 @@ jobs:
               'JAZZ HANDS',
               'development',
               'master',
-              '47703146423',
-              '47703146450',
+              '47728312917',
+              '47728312950',
           ]
           for marker in required:
               if marker not in html:
@@ -82,8 +82,8 @@ jobs:
           PY
       - name: Ensure source evidence links are present
         run: |
-          grep -q 'Workshop/actions/runs/47703146423' docs/site/index.html
-          grep -q 'Workshop/actions/runs/47703146450' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47728312917' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47728312950' docs/site/index.html
 
   upload:
     name: Prepare the Pages artifact
