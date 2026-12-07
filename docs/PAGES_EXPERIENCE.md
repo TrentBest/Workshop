@@ -10,11 +10,11 @@
 
 The Forge opens with a silent, five-beat arrival sequence (approximately 25 seconds) and then hands control to a single-stage, responsive evidence console rather than a scrolling README. This is Workshop's repository-specific introduction under StoryBuilder's proposed [Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md).
 
-1. **Threshold:** identify the Workshop as the zeroth MicroBundle.
-2. **Identity:** show the stable bundle ID, version, provider, and current empty dependency set.
-3. **Artifact:** explain that the repository stores immutable bytes addressed by storage identity and content hash.
-4. **Composition:** show the boundary to FSM_COS and RuntimeAssembly.
-5. **Proof:** link to the exact integration test and Actions run, while showing branch-policy cleanup and incomplete integration gates separately.
+1. **Threshold:** establish the need for an addressable capability.
+2. **Identity:** reveal MicroBundle 2110, descriptor version 1.0.0, provider, and empty dependency set.
+3. **Artifact:** demonstrate the immutable assembly artifact, content hash, and separation of storage/runtime identity.
+4. **Composition:** reveal FSM_COS and RuntimeAssembly as the owning composition boundary.
+5. **Invitation:** hand control to the visitor to inspect evidence, source, and unresolved gates.
 
 The opening is a timed, silent text-and-symbol sequence over the Forge's authored SVG/CSS illustration. Skip, Replay, Continue, Escape, and arrow-key beat navigation are provided; reduced-motion visitors receive manual progression instead of timed transitions. The anvil/orbit illustration remains conceptual artwork, not a live renderer, physics simulation, or telemetry feed. The post-arrival destination is an evidence-console / link-navigation model, deliberately chosen over FPS or RPG movement because this repository currently proves an artifact/composition chain rather than a traversable world. The page does not claim avatar movement, world collision, or pointer-lock interaction.
 
@@ -46,7 +46,14 @@ The Pages workflow:
 
 - Semantic landmarks, headings, labels, and links are present.
 - The SVG forge includes a text alternative.
-- The arrival sequence, forge orbit, and station motion are decorative; `prefers-reduced-motion` removes animation and transitions without hiding content.\n- Keyboard focus is visibly indicated on every navigation and action link.
+- The arrival dialog exposes its current beat through a polite live region and provides visible Skip, Replay, Continue, and Enter controls.
+- The SVG forge includes a text alternative.
+- `prefers-reduced-motion` disables automatic beat timing and motion-dependent transitions without hiding content.
+- Escape skips the arrival; left/right arrows navigate beats; keyboard focus remains available to the arrival controls.
 - Desktop uses a fixed-stage layout; smaller screens reflow into a readable vertical layout.
-- Core identity, evidence, and navigation remain plain HTML and do not require JavaScript.
-\n\n## Current visitor-review boundary\n\nThe cinematic is a browser-side authored sequence, not a StoryBuilder scene runtime, live Renderer/Visualize scene, or generated media playback. The chosen evidence-console model is an explicit alternative to FPS/RPG controls until Workshop has a real navigable world. Browser-level screen-reader, keyboard, mobile, and reduced-motion review remains required; static Pages validation does not prove those interactions. StoryBuilder #21 remains the coordination thread; no canonical Workshop destination ID or scene-manifest relationship is asserted until StoryBuilder confirms it.\n
+- The underlying identity, evidence, and navigation remain readable HTML when JavaScript is unavailable; the cinematic controls require JavaScript.
+
+
+## Current visitor-review boundary
+
+The cinematic is a browser-side authored sequence, not a StoryBuilder scene runtime, live Renderer/Visualize scene, or generated media playback. The chosen evidence-console model is an explicit alternative to FPS/RPG controls until Workshop has a real navigable world. Browser-level screen-reader, keyboard, mobile, and reduced-motion review remains required; static Pages validation does not prove those interactions. StoryBuilder #21 remains the coordination thread; no canonical Workshop destination ID or scene-manifest relationship is asserted until StoryBuilder confirms it.
