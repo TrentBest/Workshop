@@ -82,8 +82,8 @@ jobs:
           PY
       - name: Ensure source evidence links are present
         run: |
-          grep -q 'Workshop/actions/runs/47702951097' docs/site/index.html
-          grep -q 'Workshop/actions/runs/47702951311' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47703146423' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47703146450' docs/site/index.html
 
   upload:
     name: Prepare the Pages artifact
