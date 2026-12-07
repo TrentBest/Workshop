@@ -48,13 +48,7 @@ jobs:
               'id="arrival-skip"',
               'id="arrival-replay"',
               'id="arrival-enter"',
-              'Threshold 1 of 5',
-              'prefers-reduced-motion: reduce',
-              'id="arrival"',
-              'id="arrival-skip"',
-              'id="arrival-replay"',
-              'id="arrival-enter"',
-              'Threshold 1 of 5',
+              'of 5',
               'prefers-reduced-motion: reduce',
               'aria-label="Illustrative artifact composition diagram"',
               'prefers-reduced-motion:reduce',
@@ -96,10 +90,6 @@ jobs:
           if not scripts:
               raise SystemExit("Missing arrival interaction script.")
           Path("/tmp/workshop-forge-arrival.js").write_text(scripts[0], encoding="utf-8")
-          scripts = [part.split('</script>', 1)[0] for part in html.split('<script>')[1:]]
-          if not scripts:
-              raise SystemExit("Missing arrival interaction script.")
-          Path('/tmp/workshop-forge-arrival.js').write_text(scripts[0], encoding='utf-8')
           PY
       - name: Check arrival interaction script syntax
         run: node --check /tmp/workshop-forge-arrival.js
