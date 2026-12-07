@@ -54,6 +54,7 @@ jobs:
               'master',
               '47728457486',
               '47728454590',
+              '47728454849',
           ]
           for marker in required:
               if marker not in html:
@@ -84,6 +85,7 @@ jobs:
         run: |
           grep -q 'Workshop/actions/runs/47728457486' docs/site/index.html
           grep -q 'Workshop/actions/runs/47728454590' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47728454849' docs/site/index.html
 
   upload:
     name: Prepare the Pages artifact
