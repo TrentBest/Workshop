@@ -11,7 +11,7 @@ The owner has removed all ten redundant `genesis/*` branches. The live remote in
 
 | Branch | Head SHA | Disposition |
 |---|---|---|
-| `development` | `0c677bccde38d70edc001c5cd911290447e9e552` at Build #56 | Keep — active source |
+| `development` | `7724784fd8583363299177660b5b27161dbb1e48` (latest documentation head; Build #56 evidence is pinned to `0c677bccde38d70edc001c5cd911290447e9e552`) | Keep — active source |
 | `master` | Current published baseline; latest observed head `88e725208211312270dd4b9907a4a57541be05a0` | Keep — immutable release baseline |
 | `chore/align-current-packages` | `70ac72dc1843a9c34913ace858f03017b32ea1ef` | Superseded; open PR #1 must be closed before owner deletes this branch |
 
@@ -26,7 +26,7 @@ The required two-branch policy is not yet satisfied because the superseded chore
 - conditional source-mode project references remain intact;
 - CI now separately validates development-source integration and the published-package consumer build.
 
-The current exact-head Build and test run [#52](https://github.com/TrentBest/Workshop/actions/runs/47728457486) passed both jobs (10/10 source integration tests):
+The latest completed Build and test run [#56](https://github.com/TrentBest/Workshop/actions/runs/47728457486) passed both jobs (10/10 source integration tests):
 - .NET 10 source integration tests;
 - .NET 10 published-package consumer build.
 
