@@ -47,7 +47,6 @@ The Pages workflow:
 - Semantic landmarks, headings, labels, and links are present.
 - The SVG forge includes a text alternative.
 - The arrival dialog exposes its current beat through a polite live region and provides visible Skip, Replay, Continue, and Enter controls.
-- The SVG forge includes a text alternative.
 - `prefers-reduced-motion` disables automatic beat timing and motion-dependent transitions without hiding content.
 - Escape skips the arrival; left/right arrows navigate beats; keyboard focus remains available to the arrival controls.
 - Desktop uses a fixed-stage layout; smaller screens reflow into a readable vertical layout.
