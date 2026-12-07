@@ -10,7 +10,7 @@ It is intentionally small. The important thing is that **The Singularity Worksho
 
 ## Enter the Forge
 
-The repository-owned [Forge experience](docs/site/index.html) presents the zeroth bundle as an identity → artifact → composition journey. It is a diegetic, responsive static front door—not a README reskin or a claim that the full Experience runtime is complete.
+The repository-owned [Forge experience](docs/site/index.html) opens with a silent, five-beat, approximately 25-second arrival—threshold → identity → artifact → composition → invitation—then hands visitors to a responsive evidence console. It follows StoryBuilder's proposed [Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md) with an explicitly justified evidence-console navigation model; it is not an FPS/RPG world or a claim that the full Experience runtime is complete.
 
 The Pages workflow validates the site on development pushes and pull requests. Publication is separately gated: only a manual dispatch from `development` with `deploy=true` calls CiAi's reusable deployer at an immutable commit. No deployment has been initiated. The repository is now public and GitHub Pages is enabled; the candidate destination is `https://trentbest.github.io/Workshop/`. Publication remains gated on StoryBuilder coordination and an explicit manual dispatch with `deploy=true`.
 
