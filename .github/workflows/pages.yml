@@ -43,7 +43,7 @@ jobs:
               '<html lang="en">',
               'name="viewport"',
               'id="title"',
-              'id="proof"',
+              'id="proof"',\n              'id="arrival"',\n              'id="arrival-skip"',\n              'id="arrival-replay"',\n              'id="arrival-enter"',\n              'Threshold 1 of 5',\n              'prefers-reduced-motion: reduce',
               'aria-label="Illustrative artifact composition diagram"',
               'prefers-reduced-motion:reduce',
               '@keyframes arrival',
@@ -79,7 +79,7 @@ jobs:
               target = (entry.parent / href.split("#", 1)[0].split("?", 1)[0]).resolve()
               if not target.is_relative_to(root.resolve()) or not target.exists():
                   raise SystemExit(f"Broken local link: {href}")
-          print(f"Validated Workshop Forge entry point and {len(parser.hrefs)} links.")
+          print(f"Validated Workshop Forge entry point and {len(parser.hrefs)} links.")\n          scripts = [part.split('</script>', 1)[0] for part in html.split('<script>')[1:]]\n          if not scripts:\n              raise SystemExit("Missing arrival interaction script.")\n          Path('/tmp/workshop-forge-arrival.js').write_text(scripts[0], encoding='utf-8')
           PY
       - name: Ensure source evidence links are present
         run: |
