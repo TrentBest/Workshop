@@ -57,6 +57,8 @@ Provider = the-singularity-workshop
 
 The word **zeroth** is an architectural role, not a zero-valued ID. MicroBundle IDs are required to be non-zero.
 
+The MicroBundle descriptor version (`1.0.0`) and the NuGet package version (`0.1.0-alpha.1` in the project file) are separate version axes: the former identifies this bundle contract; the latter versions the distributable .NET package. A `1.0.0` bundle descriptor does not mean the NuGet package has reached `1.0.0` or been released.
+
 ## Current implementation scope
 
 The current production type is an identity anchor, not an orchestration engine. It exposes the stable descriptor and an empty dependency list; `Load` validates its context, and `Arbitrate` returns `false`. It does not yet expose an editor UI, authoring services, Experience admission/publication, a host, or a runnable world. FSM_COS performs composition; FSM_Execution owns general workflow execution; GUI remains optional presentation. Those capabilities belong at their owning domain boundaries and must be added only through verified contracts.
