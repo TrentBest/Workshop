@@ -8,7 +8,7 @@
 
 ## Visitor journey
 
-The Forge is a single-stage, responsive introduction rather than a scrolling README.
+The Forge opens with a silent, five-beat arrival sequence (approximately 25 seconds) and then hands control to a single-stage, responsive evidence console rather than a scrolling README. This is Workshop's repository-specific introduction under StoryBuilder's proposed [Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md).
 
 1. **Threshold:** identify the Workshop as the zeroth MicroBundle.
 2. **Identity:** show the stable bundle ID, version, provider, and current empty dependency set.
@@ -16,7 +16,7 @@ The Forge is a single-stage, responsive introduction rather than a scrolling REA
 4. **Composition:** show the boundary to FSM_COS and RuntimeAssembly.
 5. **Proof:** link to the exact integration test and Actions run, while showing branch-policy cleanup and incomplete integration gates separately.
 
-The central anvil/orbit illustration is authored SVG/CSS artwork. It is a conceptual diagram, not a live renderer, physics simulation, or telemetry feed. The page labels that distinction in its accessible description and footer.
+The opening is a timed, silent text-and-symbol sequence over the Forge's authored SVG/CSS illustration. Skip, Replay, Continue, Escape, and arrow-key beat navigation are provided; reduced-motion visitors receive manual progression instead of timed transitions. The anvil/orbit illustration remains conceptual artwork, not a live renderer, physics simulation, or telemetry feed. The post-arrival destination is an evidence-console / link-navigation model, deliberately chosen over FPS or RPG movement because this repository currently proves an artifact/composition chain rather than a traversable world. The page does not claim avatar movement, world collision, or pointer-lock interaction.
 
 ## Evidence boundary
 
@@ -40,7 +40,7 @@ The Pages workflow:
 - pins the reusable CiAi workflow to immutable commit `d5df3d2523b1fb9e27deaf04c984388adb31f36f`;
 - does not change repository visibility, Pages settings, default branch, or any release/package state.
 
-**Hosting state (2026-12-07):** the repository is public and GitHub reports Pages enabled. The candidate destination is `https://trentbest.github.io/Workshop/`, but no Forge artifact has been deployed and the live URL has not been verified. The exact-head Pages validation passed on source `0c677bccde38d70edc001c5cd911290447e9e552` ([run #40](https://github.com/TrentBest/Workshop/actions/runs/47728454849)); its artifact-upload and deploy jobs were correctly skipped because it was a push. The source-integration and published-package consumer jobs also passed ([Build #56](https://github.com/TrentBest/Workshop/actions/runs/47728457486)). First publication remains gated on StoryBuilder coordination and a deliberate manual dispatch with `deploy=true`.
+**Hosting state (2026-12-07):** the repository is public and GitHub reports Pages enabled. The candidate destination is `https://trentbest.github.io/Workshop/`, but no Forge artifact has been deployed and the live URL has not been verified. On source head `021fe560a615bb3ec0355b81e2afa4ddbb4e328e`, Build #63 passed both source-integration and published-package consumer jobs ([run #63](https://github.com/TrentBest/Workshop/actions/runs/47755604152)); Pages validation #47 passed while artifact preparation and deployment were correctly skipped for a push ([run #47](https://github.com/TrentBest/Workshop/actions/runs/47755604451)). Sith Policy #114 failed solely because the superseded `chore/align-current-packages` branch remains ([run #114](https://github.com/TrentBest/Workshop/actions/runs/47755604107)). These runs validate the prior page revision, not the new cinematic commit. First publication remains gated on StoryBuilder's review and a deliberate manual dispatch with `deploy=true`.
 
 ## Accessibility and responsive behavior
 
@@ -49,3 +49,4 @@ The Pages workflow:
 - The arrival sequence, forge orbit, and station motion are decorative; `prefers-reduced-motion` removes animation and transitions without hiding content.\n- Keyboard focus is visibly indicated on every navigation and action link.
 - Desktop uses a fixed-stage layout; smaller screens reflow into a readable vertical layout.
 - Core identity, evidence, and navigation remain plain HTML and do not require JavaScript.
+\n\n## Current visitor-review boundary\n\nThe cinematic is a browser-side authored sequence, not a StoryBuilder scene runtime, live Renderer/Visualize scene, or generated media playback. The chosen evidence-console model is an explicit alternative to FPS/RPG controls until Workshop has a real navigable world. Browser-level screen-reader, keyboard, mobile, and reduced-motion review remains required; static Pages validation does not prove those interactions. StoryBuilder #21 remains the coordination thread; no canonical Workshop destination ID or scene-manifest relationship is asserted until StoryBuilder confirms it.\n
