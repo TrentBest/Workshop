@@ -11,7 +11,7 @@ The owner has removed all ten redundant `genesis/*` branches. The live remote in
 
 | Branch | Head SHA | Disposition |
 |---|---|---|
-| `development` | `7724784fd8583363299177660b5b27161dbb1e48` (latest documentation head; Build #56 evidence is pinned to `0c677bccde38d70edc001c5cd911290447e9e552`) | Keep — active source |
+| `development` | `074e93843d1775a87590f9f0e2c719c753f4b569` (latest documentation head; Build #56 evidence is pinned to `0c677bccde38d70edc001c5cd911290447e9e552`) | Keep — active source |
 | `master` | Current published baseline; latest observed head `88e725208211312270dd4b9907a4a57541be05a0` | Keep — immutable release baseline |
 | `chore/align-current-packages` | `70ac72dc1843a9c34913ace858f03017b32ea1ef` | Superseded; open PR #1 must be closed before owner deletes this branch |
 
