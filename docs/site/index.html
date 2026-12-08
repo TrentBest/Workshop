@@ -46,7 +46,8 @@
     .arrival-beat{animation:arrival .7s ease both}
     .arrival-mark span{display:inline-block;animation:breath 3s ease-in-out infinite}
     @media(prefers-reduced-motion:reduce){.arrival,.arrival-dismiss{transition:none!important}.arrival-beat,.arrival-mark span{animation:none!important}}
-\n    .shell{position:relative;z-index:1;min-height:100vh;max-width:1600px;margin:auto;padding:clamp(16px,2.2vw,34px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(12px,2vh,24px)}
+
+    .shell{position:relative;z-index:1;min-height:100vh;max-width:1600px;margin:auto;padding:clamp(16px,2.2vw,34px);display:grid;grid-template-rows:auto 1fr auto;gap:clamp(12px,2vh,24px)}
     header{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #52617b66;padding-bottom:14px}
     .brand{display:flex;align-items:center;gap:12px;letter-spacing:.16em;font-size:11px;font-weight:800;text-transform:uppercase}
     .sigil{width:34px;height:34px;border:1px solid #f5c66d99;border-radius:50%;display:grid;place-items:center;color:var(--gold);box-shadow:0 0 22px #f5c66d30;font-size:18px}
@@ -98,7 +99,8 @@
   </style>
 </head>
 <body>
-  <div class="stars" aria-hidden="true"></div>\n
+  <div class="stars" aria-hidden="true"></div>
+
   <section class="arrival" id="arrival" role="dialog" aria-modal="true" aria-labelledby="arrival-title" aria-describedby="arrival-copy">
     <div class="arrival-card">
       <div class="arrival-kicker">A Workshop threshold · Five-beat arrival</div>
@@ -139,7 +141,8 @@
         <div class="actions">
           <a class="action primary" href="#proof">Inspect the proof</a>
           <a class="action" href="https://github.com/TrentBest/Workshop/tree/development">Explore source</a>
-          <a class="action" href="https://trentbest.github.io/StoryBuilder/">Return to the Archive</a>\n          <button class="action" id="replay-arrival" type="button">Replay arrival</button>
+          <a class="action" href="https://trentbest.github.io/StoryBuilder/">Return to the Archive</a>
+          <button class="action" id="replay-arrival" type="button">Replay arrival</button>
         </div>
       </section>
 
@@ -181,13 +184,13 @@
         <div class="proofline">
           <div class="top"><b>Artifact → REST catalog → FSM_COS</b><span class="state">VERIFIED</span></div>
           <p>Production REST repository/catalog path tested with a deterministic transport and filesystem-backed artifact.</p>
-          <p><a href="https://github.com/TrentBest/Workshop/actions/runs/47755604152">Last verified checkpoint · Build #63 passed both jobs before this cinematic refresh · head 021fe560</a></p>
+          <p><a href="https://github.com/TrentBest/Workshop/actions/runs/47953961686">Latest verified checkpoint · Build #76 passed both source-integration and published-package jobs · head 04757a6</a></p>
         </div>
         <div class="proofline">
           <div class="top"><b>Permanent branch policy</b><span class="state warn">CLEANUP</span></div>
           <p>Three branches remain: <code>development</code>, <code>master</code>, and the superseded <code>chore/align-current-packages</code>. Ten redundant genesis branches have been removed. Close PR #1 before deleting its branch.</p>
-          <p><a href="https://github.com/TrentBest/Workshop/actions/runs/47755604107">Last verified policy check · Sith #114 blocked by one extra branch</a></p>
-          <p><a href="https://github.com/TrentBest/Workshop/actions/runs/47755604451">Last verified Pages check · #47 passed before this cinematic refresh · deploy skipped</a></p>
+          <p><a href="https://github.com/TrentBest/Workshop/actions/runs/47953961502">Latest verified policy check · Sith #128 remains blocked by one extra branch</a></p>
+          <p><a href="https://github.com/TrentBest/Workshop/actions/runs/47953961931">Latest verified Pages check · #60 passed visitor-contract and script checks · deploy skipped</a></p>
         </div>
         <div class="proofline">
           <div class="top"><b>Scope boundary</b><span class="state warn">IN PROGRESS</span></div>
@@ -236,7 +239,8 @@
       panel.addEventListener("focusin",event=>{if(!panel.contains(event.target))skip.focus();});
       start();
     })();
-  </script>\n  <footer>
+  </script>
+  <footer>
       <span><strong>THE SINGULARITY WORKSHOP</strong> · Zeroth MicroBundle · source-owned experience</span>
       <span>Illustrative forge diagram · engineering truth remains in source and CI</span>
       <a class="jazz" href="https://trentbest.github.io/StoryBuilder/" aria-label="Jazz hands — StoryBuilder coordinates the connected Workshop universe"><span aria-hidden="true">👐</span> JAZZ HANDS</a>
