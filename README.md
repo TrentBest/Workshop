@@ -92,6 +92,11 @@ A SHA-256 match proves byte integrity, not publisher identity or code safety; as
 The next implementation proof is the Experience publication/activation path: trace how an Experience declares its MicroBundle roots, how the host resolves and preloads the dependency closure, and how approval/trust is enforced before materialization and execution. Add a second independently published MicroBundle only when that path requires it, and express its concrete dependency by stable ID rather than a sibling project reference.
 
 
-## Latest exact-head verification (2026-12-08)
+## Previous exact-head verification (2026-12-08; superseded below)
 
 On development commit `ce06cef0fe04f77e86f111fec9546e851574bb07`, [Build and test #74](https://github.com/TrentBest/Workshop/actions/runs/47953631262) passed both the source-integration job and the published-package consumer build. The source-integration suite passed all 10 tests against the current checked-out development dependencies. [Forge Pages verification #58](https://github.com/TrentBest/Workshop/actions/runs/47953631645) passed the entry-point, visitor-contract, evidence-link, and arrival JavaScript syntax checks. [Sith Policy #126](https://github.com/TrentBest/Workshop/actions/runs/47953631243) correctly remains failing while the extra `chore/align-current-packages` branch exists; the permanent branch set must be exactly `development` and `master`. These are validation results, not a Pages deployment or package release.
+
+
+## Latest exact-head verification (2026-12-08)
+
+On development commit `04757a6094a96ec8a1adcef27f840b7a1caec4d7`, [Build and test #76](https://github.com/TrentBest/Workshop/actions/runs/47953961686) passed both source-integration and published-package consumer jobs; all 10 source-integration tests passed. [Forge Pages verification #60](https://github.com/TrentBest/Workshop/actions/runs/47953961931) passed the visitor-contract and JavaScript syntax checks, with deployment skipped. [Sith Policy #128](https://github.com/TrentBest/Workshop/actions/runs/47953961502) remains blocked by the single extra `chore/align-current-packages` branch. A follow-up source review found the page and validator still pointed to older run IDs; the evidence references and HTML newline formatting are being corrected, and fresh exact-head validation is required before the corrected revision is considered verified. No deployment or package release occurred.
