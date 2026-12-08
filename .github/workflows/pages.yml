@@ -66,7 +66,7 @@ jobs:
           for marker in required:
               if marker not in html:
                   raise SystemExit(f"Forge experience is missing required content: {marker}")
-          if r"\\n" in html:
+          if chr(92) + "n" in html:
               raise SystemExit("Forge HTML contains a literal escaped-newline sequence.")
           if 'http-equiv="refresh"' in html.lower():
               raise SystemExit("The Forge root must not be a meta-refresh redirect.")
