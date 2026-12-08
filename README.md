@@ -90,3 +90,8 @@ A SHA-256 match proves byte integrity, not publisher identity or code safety; as
 ## Next composition step
 
 The next implementation proof is the Experience publication/activation path: trace how an Experience declares its MicroBundle roots, how the host resolves and preloads the dependency closure, and how approval/trust is enforced before materialization and execution. Add a second independently published MicroBundle only when that path requires it, and express its concrete dependency by stable ID rather than a sibling project reference.
+
+
+## Latest exact-head verification (2026-12-08)
+
+On development commit `ce06cef0fe04f77e86f111fec9546e851574bb07`, [Build and test #74](https://github.com/TrentBest/Workshop/actions/runs/47953631262) passed both the source-integration job and the published-package consumer build. The source-integration suite passed all 10 tests against the current checked-out development dependencies. [Forge Pages verification #58](https://github.com/TrentBest/Workshop/actions/runs/47953631645) passed the entry-point, visitor-contract, evidence-link, and arrival JavaScript syntax checks. [Sith Policy #126](https://github.com/TrentBest/Workshop/actions/runs/47953631243) correctly remains failing while the extra `chore/align-current-packages` branch exists; the permanent branch set must be exactly `development` and `master`. These are validation results, not a Pages deployment or package release.
