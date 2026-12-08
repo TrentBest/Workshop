@@ -56,3 +56,10 @@ The Pages workflow:
 ## Current visitor-review boundary
 
 The cinematic is a browser-side authored sequence, not a StoryBuilder scene runtime, live Renderer/Visualize scene, or generated media playback. The chosen evidence-console model is an explicit alternative to FPS/RPG controls until Workshop has a real navigable world. Browser-level screen-reader, keyboard, mobile, and reduced-motion review remains required; static Pages validation does not prove those interactions. StoryBuilder #21 remains the coordination thread; no canonical Workshop destination ID or scene-manifest relationship is asserted until StoryBuilder confirms it.
+
+
+## Latest exact-head checkpoint (2026-12-08)
+
+Development commit `ce06cef0fe04f77e86f111fec9546e851574bb07` passed [Build and test #74](https://github.com/TrentBest/Workshop/actions/runs/47953631262): both the repository-source integration job and published-package consumer build succeeded, and the source-integration suite passed 10/10 tests. [Forge Pages verification #58](https://github.com/TrentBest/Workshop/actions/runs/47953631645) passed, including the extracted arrival script's `node --check`. The prior exact-head source run exposed an upstream FSM_API integer-backed lifecycle compile mismatch; the subsequent current-source run passed. The reproduction was attached to [FSM_API #36](https://github.com/TrentBest/FSM_API/issues/36) for upstream tracking; Workshop retains the moving source integration gate rather than pinning around it.
+
+[Sith Policy #126](https://github.com/TrentBest/Workshop/actions/runs/47953631243) still fails because `chore/align-current-packages` remains alongside the required `development` and `master` branches. Branch cleanup remains owner-controlled. Pages artifact preparation and deployment were skipped; the candidate URL remains unverified and unpublished. Browser-level accessibility review and StoryBuilder's canonical destination decision remain open.
