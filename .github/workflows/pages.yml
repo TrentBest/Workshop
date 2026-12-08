@@ -58,9 +58,9 @@ jobs:
               'JAZZ HANDS',
               'development',
               'master',
-              '47755604152',
-              '47755604107',
-              '47755604451',
+              '47953961686',
+              '47953961502',
+              '47953961931',
           ]
           for marker in required:
               if marker not in html:
@@ -95,9 +95,9 @@ jobs:
         run: node --check /tmp/workshop-forge-arrival.js
       - name: Ensure source evidence links are present
         run: |
-          grep -q 'Workshop/actions/runs/47755604152' docs/site/index.html
-          grep -q 'Workshop/actions/runs/47755604107' docs/site/index.html
-          grep -q 'Workshop/actions/runs/47755604451' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47953961686' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47953961502' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47953961931' docs/site/index.html
 
   upload:
     name: Prepare the Pages artifact
