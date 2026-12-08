@@ -224,19 +224,28 @@
         ["The Forge is yours to explore.","Inspect the evidence, follow the artifact path, and see exactly what is proven—and what remains ahead.","ENTER"]
       ];
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      let index = 0, timer = null, dismissed = false;
+      let index = 0, timer = null;
       function stop(){ if(timer){ clearTimeout(timer); timer=null; } }
       function render(){
         const beat=beats[index]; title.textContent=beat[0]; copy.textContent=beat[1]; mark.innerHTML="<span></span>"; mark.firstElementChild.textContent=beat[2];
         status.textContent="Threshold "+(index+1)+" of 5 · Silent introduction"; progress.forEach((p,i)=>p.classList.toggle("active",i<=index));
         next.hidden=index===beats.length-1; enter.classList.toggle("ready",index===beats.length-1); skip.hidden=index===beats.length-1;
       }
-      function finish(){ stop(); dismissed=true; panel.hidden=true; shell.inert=false; document.getElementById("replay-arrival").focus(); }
+      function finish(){ stop(); panel.hidden=true; shell.inert=false; document.getElementById("replay-arrival").focus(); }
       function advance(){ stop(); if(index<beats.length-1){index++;render();if(!reduced)timer=setTimeout(advance,5000);}else{next.hidden=true;enter.classList.add("ready");status.textContent="Threshold complete · Your exploration begins";} }
-      function start(){ stop(); dismissed=false; panel.hidden=false; shell.inert=true; index=0; render(); skip.hidden=false; enter.classList.remove("ready"); next.hidden=false; document.getElementById("arrival-skip").focus(); if(!reduced)timer=setTimeout(advance,5000); }
+      function start(){ stop(); panel.hidden=false; shell.inert=true; index=0; render(); skip.hidden=false; enter.classList.remove("ready"); next.hidden=false; document.getElementById("arrival-skip").focus(); if(!reduced)timer=setTimeout(advance,5000); }
       skip.addEventListener("click",finish); enter.addEventListener("click",finish); next.addEventListener("click",advance); replay.addEventListener("click",start); document.getElementById("replay-arrival").addEventListener("click",start);
-      panel.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();finish();}else if(event.key==="ArrowRight"){event.preventDefault();advance();}else if(event.key==="ArrowLeft"){event.preventDefault();index=Math.max(0,index-1);render();stop();}});
-      panel.addEventListener("focusin",event=>{if(!panel.contains(event.target))skip.focus();});
+      panel.addEventListener("keydown",event=>{
+        if(event.key==="Escape"){event.preventDefault();finish();}
+        else if(event.key==="Tab"){
+          const controls=[...panel.querySelectorAll("button:not([disabled]),a[href],[tabindex]:not([tabindex='-1'])")]
+            .filter(control=>!control.hidden&&getComputedStyle(control).visibility!=="hidden"&&getComputedStyle(control).display!=="none");
+          const first=controls[0],last=controls[controls.length-1];
+          if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+          else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+        }else if(event.key==="ArrowRight"){event.preventDefault();advance();}
+        else if(event.key==="ArrowLeft"){event.preventDefault();index=Math.max(0,index-1);render();stop();}
+      });
       start();
     })();
   </script>
