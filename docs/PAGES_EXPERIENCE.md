@@ -48,14 +48,14 @@ The Pages workflow:
 - The SVG forge includes a text alternative.
 - The arrival dialog exposes its current beat through a polite live region and provides visible Skip, Replay, Continue, and Enter controls.
 - `prefers-reduced-motion` disables automatic beat timing and motion-dependent transitions without hiding content.
-- Escape skips the arrival; left/right arrows navigate beats; keyboard focus remains available to the arrival controls.
+- Escape skips the arrival; left/right arrows navigate beats; Tab and Shift+Tab cycle within the visible arrival controls; dismissing the dialog restores focus to Replay.
 - Desktop uses a fixed-stage layout; smaller screens reflow into a readable vertical layout.
 - The underlying identity, evidence, and navigation remain readable HTML when JavaScript is unavailable; the cinematic controls require JavaScript.
 
 
 ## Current visitor-review boundary
 
-The cinematic is a browser-side authored sequence, not a StoryBuilder scene runtime, live Renderer/Visualize scene, or generated media playback. The chosen evidence-console model is an explicit alternative to FPS/RPG controls until Workshop has a real navigable world. Browser-level screen-reader, keyboard, mobile, and reduced-motion review remains required; static Pages validation does not prove those interactions. StoryBuilder #21 remains the coordination thread; no canonical Workshop destination ID or scene-manifest relationship is asserted until StoryBuilder confirms it.
+The cinematic is a browser-side authored sequence, not a StoryBuilder scene runtime, live Renderer/Visualize scene, or generated media playback. The chosen evidence-console model is an explicit alternative to FPS/RPG controls until Workshop has a real navigable world. Browser-level screen-reader, keyboard, mobile, and reduced-motion review remains required; the Pages validator checks the presence of the focus-cycle logic and static script syntax, but does not prove runtime behavior. StoryBuilder #21 remains the coordination thread; no canonical Workshop destination ID or scene-manifest relationship is asserted until StoryBuilder confirms it.
 
 
 ## Previous exact-head checkpoint (2026-12-08; superseded below)
