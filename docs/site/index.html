@@ -200,7 +200,43 @@
         </div>
       </aside>
     </main>
-    <script>\n    (() => {\n      const panel = document.getElementById("arrival");\n      const shell = document.querySelector(".shell");\n      const title = document.getElementById("arrival-title");\n      const copy = document.getElementById("arrival-copy");\n      const mark = document.getElementById("arrival-mark");\n      const status = document.getElementById("arrival-status");\n      const progress = [...document.querySelectorAll("#arrival-progress span")];\n      const skip = document.getElementById("arrival-skip");\n      const replay = document.getElementById("arrival-replay");\n      const next = document.getElementById("arrival-next");\n      const enter = document.getElementById("arrival-enter");\n      const beats = [\n        ["Before the world, an identity.","A capability must be addressable before it can become part of something greater.","∅"],\n        ["The zeroth bundle takes shape.","One stable identity: MicroBundle 2110, version 1.0.0, provider the-singularity-workshop.","2110"],\n        ["Identity becomes an artifact.","The compiled assembly is hashed and carried as opaque bytes. Storage identity is not runtime identity.","SHA"],\n        ["The Assembly Hall composes.","FSM_COS resolves the materialized bundle and composes a RuntimeAssembly. Workshop does not perform that composition.","COS"],\n        ["The Forge is yours to explore.","Inspect the evidence, follow the artifact path, and see exactly what is proven—and what remains ahead.","ENTER"]\n      ];\n      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;\n      let index = 0, timer = null, dismissed = false;\n      function stop(){ if(timer){ clearTimeout(timer); timer=null; } }\n      function render(){\n        const beat=beats[index]; title.textContent=beat[0]; copy.textContent=beat[1]; mark.innerHTML="<span></span>"; mark.firstElementChild.textContent=beat[2];\n        status.textContent="Threshold "+(index+1)+" of 5 · Silent introduction"; progress.forEach((p,i)=>p.classList.toggle("active",i<=index));\n        next.hidden=index===beats.length-1; enter.classList.toggle("ready",index===beats.length-1); skip.hidden=index===beats.length-1;\n      }\n      function finish(){ stop(); dismissed=true; panel.hidden=true; shell.inert=false; document.getElementById("replay-arrival").focus(); }\n      function advance(){ stop(); if(index<beats.length-1){index++;render();if(!reduced)timer=setTimeout(advance,5000);}else{next.hidden=true;enter.classList.add("ready");status.textContent="Threshold complete · Your exploration begins";} }\n      function start(){ stop(); dismissed=false; panel.hidden=false; shell.inert=true; index=0; render(); skip.hidden=false; enter.classList.remove("ready"); next.hidden=false; document.getElementById("arrival-skip").focus(); if(!reduced)timer=setTimeout(advance,5000); }\n      skip.addEventListener("click",finish); enter.addEventListener("click",finish); next.addEventListener("click",advance); replay.addEventListener("click",start); document.getElementById("replay-arrival").addEventListener("click",start);\n      panel.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();finish();}else if(event.key==="ArrowRight"){event.preventDefault();advance();}else if(event.key==="ArrowLeft"){event.preventDefault();index=Math.max(0,index-1);render();stop();}});\n      panel.addEventListener("focusin",event=>{if(!panel.contains(event.target))skip.focus();});\n      start();\n    })();\n  </script>\n  <footer>
+    <script>
+    (() => {
+      const panel = document.getElementById("arrival");
+      const shell = document.querySelector(".shell");
+      const title = document.getElementById("arrival-title");
+      const copy = document.getElementById("arrival-copy");
+      const mark = document.getElementById("arrival-mark");
+      const status = document.getElementById("arrival-status");
+      const progress = [...document.querySelectorAll("#arrival-progress span")];
+      const skip = document.getElementById("arrival-skip");
+      const replay = document.getElementById("arrival-replay");
+      const next = document.getElementById("arrival-next");
+      const enter = document.getElementById("arrival-enter");
+      const beats = [
+        ["Before the world, an identity.","A capability must be addressable before it can become part of something greater.","∅"],
+        ["The zeroth bundle takes shape.","One stable identity: MicroBundle 2110, version 1.0.0, provider the-singularity-workshop.","2110"],
+        ["Identity becomes an artifact.","The compiled assembly is hashed and carried as opaque bytes. Storage identity is not runtime identity.","SHA"],
+        ["The Assembly Hall composes.","FSM_COS resolves the materialized bundle and composes a RuntimeAssembly. Workshop does not perform that composition.","COS"],
+        ["The Forge is yours to explore.","Inspect the evidence, follow the artifact path, and see exactly what is proven—and what remains ahead.","ENTER"]
+      ];
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let index = 0, timer = null, dismissed = false;
+      function stop(){ if(timer){ clearTimeout(timer); timer=null; } }
+      function render(){
+        const beat=beats[index]; title.textContent=beat[0]; copy.textContent=beat[1]; mark.innerHTML="<span></span>"; mark.firstElementChild.textContent=beat[2];
+        status.textContent="Threshold "+(index+1)+" of 5 · Silent introduction"; progress.forEach((p,i)=>p.classList.toggle("active",i<=index));
+        next.hidden=index===beats.length-1; enter.classList.toggle("ready",index===beats.length-1); skip.hidden=index===beats.length-1;
+      }
+      function finish(){ stop(); dismissed=true; panel.hidden=true; shell.inert=false; document.getElementById("replay-arrival").focus(); }
+      function advance(){ stop(); if(index<beats.length-1){index++;render();if(!reduced)timer=setTimeout(advance,5000);}else{next.hidden=true;enter.classList.add("ready");status.textContent="Threshold complete · Your exploration begins";} }
+      function start(){ stop(); dismissed=false; panel.hidden=false; shell.inert=true; index=0; render(); skip.hidden=false; enter.classList.remove("ready"); next.hidden=false; document.getElementById("arrival-skip").focus(); if(!reduced)timer=setTimeout(advance,5000); }
+      skip.addEventListener("click",finish); enter.addEventListener("click",finish); next.addEventListener("click",advance); replay.addEventListener("click",start); document.getElementById("replay-arrival").addEventListener("click",start);
+      panel.addEventListener("keydown",event=>{if(event.key==="Escape"){event.preventDefault();finish();}else if(event.key==="ArrowRight"){event.preventDefault();advance();}else if(event.key==="ArrowLeft"){event.preventDefault();index=Math.max(0,index-1);render();stop();}});
+      panel.addEventListener("focusin",event=>{if(!panel.contains(event.target))skip.focus();});
+      start();
+    })();
+  </script>\n  <footer>
       <span><strong>THE SINGULARITY WORKSHOP</strong> · Zeroth MicroBundle · source-owned experience</span>
       <span>Illustrative forge diagram · engineering truth remains in source and CI</span>
       <a class="jazz" href="https://trentbest.github.io/StoryBuilder/" aria-label="Jazz hands — StoryBuilder coordinates the connected Workshop universe"><span aria-hidden="true">👐</span> JAZZ HANDS</a>
