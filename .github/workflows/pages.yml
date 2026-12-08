@@ -59,9 +59,9 @@ jobs:
               'event.key==="Tab"',
               'development',
               'master',
-              '47953961686',
-              '47953961502',
-              '47953961931',
+              '47981594004',
+              '47981594053',
+              '47981594384',
           ]
           for marker in required:
               if marker not in html:
@@ -98,9 +98,9 @@ jobs:
         run: node --check /tmp/workshop-forge-arrival.js
       - name: Ensure source evidence links are present
         run: |
-          grep -q 'Workshop/actions/runs/47953961686' docs/site/index.html
-          grep -q 'Workshop/actions/runs/47953961502' docs/site/index.html
-          grep -q 'Workshop/actions/runs/47953961931' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47981594004' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47981594053' docs/site/index.html
+          grep -q 'Workshop/actions/runs/47981594384' docs/site/index.html
 
   upload:
     name: Prepare the Pages artifact
