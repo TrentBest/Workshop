@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.GUI/development/docs/assets/abandoned-mine.svg" alt="Abandoned Mine — this repository is retired and preserved as an archive" width="100%" />
+</p>
+
+> **Repository status: ABANDONED / RETIRED.** This short-name repository is no longer an active development destination. Its unique MicroBundle source and integration proof are being consolidated into the canonical [TheSingularityWorkshop.Workshop](https://github.com/TrentBest/TheSingularityWorkshop.Workshop) repository. Preserve this repository as historical evidence until migration and verification are complete; do not treat it as the active Workshop Experience.
+
 # The Singularity Workshop
 
 [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/Workshop/actions/workflows/sith-policy.yml)
